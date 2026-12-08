@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פרויקט שורשים · שיעור 3: צילום בטלפון | תוכנית פלאש</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Heebo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#0d0d1a;--paper:#f2ede1;--gold:#e8b64a;--s1:#7fc8b8;--s2:#8fb4ff;--s3:#c79bff;--s4:#e0635a;--s5:#e8b64a;--muted:rgba(242,237,225,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo',sans-serif;background:var(--ink);color:var(--paper);direction:rtl;line-height:1.65}
+.display{font-family:'Rubik',sans-serif;font-weight:900}
+a{color:inherit}
+section{padding:80px 6vw}
+.wrap{max-width:960px;margin:0 auto}
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(127,200,184,.12),transparent 40%),radial-gradient(circle at 80% 30%,rgba(224,99,90,.12),transparent 40%),radial-gradient(circle at 50% 85%,rgba(232,182,74,.12),transparent 45%);pointer-events:none}
+.kicker{color:var(--gold);font-size:1.05em;margin-bottom:18px;position:relative}
+.hero h1{font-size:clamp(2.1em,5.6vw,4em);line-height:1.15;max-width:18ch;position:relative}
+.names{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px;position:relative}
+.names span{border:1px solid rgba(242,237,225,.25);border-radius:30px;padding:6px 18px;font-weight:600}
+.heroes{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:34px;position:relative}
+.hcard{width:min(28vw,300px);min-width:200px;margin:0}
+.hcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:2px solid rgba(242,237,225,.2);box-shadow:0 12px 40px rgba(0,0,0,.5);display:block;background:#1a1a2a}
+.hcard figcaption{margin-top:10px;font-family:'Rubik';font-weight:700;font-size:1.25em}
+.scroll{margin-top:50px;color:var(--muted);animation:b 2s infinite;position:relative}
+@keyframes b{50%{transform:translateY(10px)}}
+.answer{text-align:center;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.answer .lbl{color:var(--muted);margin-bottom:18px}
+.answer h2{font-size:clamp(1.9em,4.6vw,3.2em);line-height:1.2}
+.answer h2 span{color:var(--gold)}
+.answer p{color:var(--muted);max-width:52ch;margin-top:22px;font-size:1.08em}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:34px 34px}
+.card h3{font-size:1.7em;margin-bottom:12px}
+.card p{font-size:1.06em;color:rgba(242,237,225,.85)}
+.card p+p{margin-top:10px}
+.big-quote{font-size:1.25em;border-right:4px solid var(--gold);padding-right:16px;margin-top:16px;color:var(--paper)!important}
+.wn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.wn div{border-radius:14px;padding:22px}
+.wn .w{background:rgba(143,180,255,.1);border:1px solid rgba(143,180,255,.35)}
+.wn .n{background:rgba(232,182,74,.1);border:1px solid rgba(232,182,74,.4)}
+.wn b{display:block;font-family:'Rubik';font-size:1.25em;margin-bottom:6px}
+.wn .w b{color:var(--s2)}.wn .n b{color:var(--gold)}
+.arc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap;font-weight:700}
+.arc span{padding:8px 16px;border-radius:10px;background:rgba(255,255,255,.07)}
+.map{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.map div{flex:1;min-width:150px;text-align:center;border-radius:12px;padding:14px 8px;border-top:4px solid var(--c);background:rgba(255,255,255,.05)}
+.map b{display:block;font-family:'Rubik';color:var(--c);font-size:1.6em}
+.map small{color:var(--muted)}
+.stage{max-width:960px;margin:0 auto 26px;border-right:5px solid var(--c);background:rgba(255,255,255,.035);border-radius:4px 18px 18px 4px;padding:38px 36px}
+.stage .tag{font-family:'Rubik';font-weight:900;color:var(--c);font-size:.95em}
+.stage h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:4px 0 6px}
+.stage .q{color:var(--muted);font-size:1.05em;margin-bottom:18px}
+.po{font-size:1.08em}
+.po b{color:var(--c)}
+.vid{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:linear-gradient(135deg,#c0392b,#8e44ad);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px}
+.vid:hover{filter:brightness(1.1)}
+.alt{display:block;margin-top:8px;color:var(--muted);font-size:.85em}
+.act{font-size:.85em;color:var(--muted);margin-top:14px}
+.intro{text-align:center;padding:90px 6vw 30px}
+.intro h2{font-size:clamp(1.7em,3.6vw,2.5em)}
+.intro p{color:var(--muted);max-width:52ch;margin:10px auto 0}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:20px;font-size:1em}
+th{font-family:'Rubik';text-align:right;padding:10px 14px;color:var(--gold);font-size:1.1em}
+td{background:rgba(255,255,255,.05);padding:14px;vertical-align:top}
+td:first-child{border-radius:0 10px 10px 0;font-weight:700;color:var(--c);white-space:nowrap}
+td:last-child{border-radius:10px 0 0 10px}
+.vids{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.vids .vid{margin-top:0;font-size:.95em;padding:10px 16px}
+.bridge{text-align:center;padding:110px 6vw 130px}
+.bridge h2{font-size:clamp(1.7em,3.8vw,2.6em);max-width:24ch;margin:0 auto}
+.bridge p{color:var(--muted);max-width:50ch;margin:16px auto 0;font-size:1.08em}
+@media(max-width:700px){.wn{grid-template-columns:1fr}.stage,.card{padding:26px 20px}table{font-size:.9em}}
+
+.proj{display:inline-block;border:1px solid rgba(232,182,74,.5);color:var(--gold);border-radius:30px;padding:5px 16px;font-size:.92em;margin-bottom:18px;position:relative}
+.hero .sub{color:var(--muted);max-width:46ch;margin:20px auto 0;font-size:1.12em;position:relative}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:28px;position:relative}
+.dots i{width:30px;height:6px;border-radius:3px;background:rgba(242,237,225,.18)}
+.dots i.on{background:var(--gold)}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.ex{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--c,var(--gold));border-radius:14px;padding:22px}
+.ex b{display:block;font-family:'Rubik';font-size:1.25em;color:var(--c,var(--gold));margin-bottom:6px}
+.ex p{font-size:1em;color:rgba(242,237,225,.85)}
+.ex .vid{font-size:.9em;padding:9px 15px;margin-top:14px}
+.ask{margin-top:16px;padding:14px 18px;border-radius:12px;background:rgba(232,182,74,.1);border:1px dashed rgba(232,182,74,.5);font-weight:600}
+.ask:before{content:"שאלה לכיתה: ";color:var(--gold)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.bad,.good{border-radius:14px;padding:22px}
+.bad{background:rgba(224,99,90,.09);border:1px solid rgba(224,99,90,.4)}
+.good{background:rgba(127,200,184,.09);border:1px solid rgba(127,200,184,.4)}
+.bad b,.good b{display:block;font-family:'Rubik';font-size:1.2em;margin-bottom:8px}
+.bad b{color:var(--s4)}.good b{color:var(--s1)}
+.bad li,.good li{margin-right:18px;margin-top:4px}
+.task{max-width:960px;margin:0 auto;border-radius:20px;padding:40px 38px;background:linear-gradient(135deg,rgba(232,182,74,.16),rgba(224,99,90,.12));border:1px solid rgba(232,182,74,.45)}
+.task .tag{font-family:'Rubik';font-weight:900;color:var(--gold);letter-spacing:.5px}
+.task h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:6px 0 12px}
+.task ol,.task ul{margin-right:22px;font-size:1.08em}
+.task li{margin-top:8px}
+.task .time{display:inline-block;margin-top:16px;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:8px;font-weight:700}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.roles div{text-align:center;border-radius:14px;padding:18px 10px;background:rgba(255,255,255,.05);border-top:4px solid var(--c)}
+.roles b{display:block;font-family:'Rubik';font-size:1.3em;color:var(--c)}
+.roles span{font-size:.92em;color:var(--muted)}
+.list{list-style:none;margin-top:16px}
+.list li{padding:12px 16px;margin-top:8px;border-radius:10px;background:rgba(255,255,255,.05);border-right:4px solid var(--c,var(--gold))}
+.list li b{color:var(--c,var(--gold))}
+.qbank{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.qbank div{background:rgba(255,255,255,.05);border-radius:14px;padding:20px;border-top:4px solid var(--c)}
+.qbank b{font-family:'Rubik';color:var(--c);font-size:1.15em}
+.qbank ul{margin:8px 18px 0 0}
+.qbank li{margin-top:6px}
+.check{list-style:none;margin-top:16px;columns:2;column-gap:28px}
+.check li{padding:8px 0 8px 0;break-inside:avoid}
+.check li:before{content:"☐ ";color:var(--gold);font-size:1.2em}
+details.teacher{max-width:960px;margin:0 auto 70px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 26px}
+details.teacher summary{cursor:pointer;font-family:'Rubik';font-weight:700;color:var(--gold);font-size:1.1em}
+details.teacher table{margin-top:12px}
+details.teacher p{color:var(--muted);margin-top:10px}
+.nav{display:flex;justify-content:space-between;max-width:960px;margin:0 auto 60px;gap:12px}
+.nav a{text-decoration:none;padding:12px 20px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:700}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.fact{font-family:'Rubik';font-weight:900;font-size:clamp(2.2em,6vw,4em);color:var(--gold);line-height:1}
+@media(max-width:700px){.twocol{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr}.check{columns:1}.task{padding:28px 20px}}
+@media print{body{background:#fff;color:#000}.vid,.nav,details.teacher,.scroll{display:none}section{padding:20px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="proj">פרויקט שורשים · שיעור 3 מתוך 8 · צילום בטלפון</div>
+  <h1 class="display">אותו ראיון, שני צילומים. איזה מהם הייתם רוצים לראות?</h1>
+  <p class="sub">היום נלמד איך טלפון רגיל יכול לצלם ראיון שנראה כמו סרט תיעודי של נטפליקס.</p>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+  <p class="scroll">⬇ גללו למטה</p>
+</section>
+<section class="answer"><div class="lbl">התשובה:</div><h2 class="display">ההבדל הוא לא <span>במצלמה</span>. ההבדל הוא בהחלטות</h2><p>זווית, אור, רעש ומקום. ארבע החלטות קטנות, שעושות את כל ההבדל בין סרטון ביתי לסרט.</p></section><section><div class="wrap card"><h3 class="display">המשרד: הראיון הכי מפורסם בטלוויזיה</h3><p>"המשרד" היא קומדיה, אבל היא מצולמת כאילו היא סרט תיעודי. כל כמה דקות דמות יושבת מול המצלמה ומדברת אליה. זה נקרא <b>ראש מדבר</b>.</p><p>שימו לב איך זה מצולם: הדמות במרכז, הרקע מסודר, המבט קצת לצד המצלמה. בדיוק ככה נצלם את הראיונות שלנו.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=The+Office+talking+head+interviews+compilation">▶ ראיונות מ"המשרד"</a><div class="ask">מה רואים ברקע של הדמויות? למה דווקא שם?</div></div></section><div class="intro"><h2 class="display">ארבעת הכללים של ראיון טוב</h2><p>כל אחד מהם לוקח עשר שניות לתקן, וכל אחד משנה הכול</p></div><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s1)"><div class="tag">כלל 1 · הזווית</div><h3 class="display">מסגור ומבט</h3><p class="q">איפה המרואיין נמצא בתמונה?</p><div class="po"><div class="twocol"><div class="bad"><b>לא</b><ul><li>טלפון לאורך</li><li>מרואיין קטן באמצע חדר</li><li>מצלמים מלמטה, ורואים רק סנטר</li><li>מבט ישר לעדשה</li></ul></div><div class="good"><b>כן</b><ul><li>טלפון לרוחב, תמיד</li><li>מדיום שוט או מדיום קלוז אפ: מהחזה ומעלה</li><li>מצלמה בגובה העיניים</li><li>המרואיין מסתכל על המראיין, שיושב ליד המצלמה</li></ul></div></div><p style="margin-top:12px">כמו ב"הריקוד האחרון": המרואיין לא מסתכל עלינו, אלא על מישהו שיושב ממש ליד המצלמה. ככה זה מרגיש כמו שיחה ולא כמו נאום.</p></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s2)"><div class="tag">כלל 2 · האור</div><h3 class="display">החלון הוא החבר הכי טוב שלכם</h3><p class="q">מאיפה מגיע האור?</p><div class="po"><div class="twocol"><div class="bad"><b>לא</b><ul><li>חלון מאחורי המרואיין: רואים רק צללית</li><li>מנורת תקרה צהובה מעל הראש</li><li>שמש ישירה על הפנים</li></ul></div><div class="good"><b>כן</b><ul><li>המרואיין מול החלון, או בצד שלו</li><li>אור יום רך</li><li>מכבים את האור הצהוב אם יש מספיק אור יום</li></ul></div></div></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s3)"><div class="tag">כלל 3 · הסאונד</div><h3 class="display">צופים סולחים על תמונה גרועה. לא על סאונד גרוע</h3><p class="q">מה שומעים?</p><div class="po"><ul class="list"><li><b>חדר שקט.</b> בלי טלוויזיה, מזגן, מקרר רועש או מכונת כביסה.</li><li><b>טלפון קרוב.</b> מטר וחצי לכל היותר מהמרואיין. אם יש אוזניות עם מיקרופון, אפשר לחבר אותן לטלפון ולשים על הבגד.</li><li><b>מצב טיסה.</b> שיחה נכנסת עוצרת את ההקלטה.</li><li><b>בדיקה.</b> מצלמים עשר שניות, ושומעים באוזניות לפני שמתחילים.</li></ul></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s4)"><div class="tag">כלל 4 · היציבות</div><h3 class="display">בלי ידיים רועדות</h3><p class="q">על מה הטלפון עומד?</p><div class="po"><p>אין חצובה? אין בעיה. ערימת ספרים, כוס, מדף או כיסא. העיקר שהטלפון לא יזוז במשך כל הראיון.</p><p style="margin-top:10px">בקבוצות אפשר לצלם בשני טלפונים: אחד <b>רחב</b>, שרואה את המרואיין ואת החדר, ואחד <b>קרוב</b> על הפנים. בעריכה עוברים ביניהם, וזה נראה מקצועי מאוד.</p></div></div></section><section><div class="wrap card"><h3 class="display">הסוד של נטפליקס: צילומי אווירה</h3><p>בסדרות תיעודיות כמו "שולחן השף" רוב הזמן <b>לא רואים</b> את מי שמדבר. רואים ידיים, חפצים, מקומות, פרטים. הקול ממשיך, והתמונה מספרת יחד איתו.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Chef%27s+Table+opening+Netflix">▶ פתיחה של "שולחן השף"</a><p style="margin-top:14px">ברשימת הצילומים שלכם יהיו לפחות עשרה צילומי אווירה:</p><ul class="check"><li>הידיים של המרואיין</li><li>תמונות ישנות מהאלבום</li><li>חפץ שקשור לסיפור</li><li>הבית מבחוץ</li><li>המטבח, או המקום האהוב עליו</li><li>מסמכים או מכתבים</li><li>המרואיין מסתכל על תמונה</li><li>פרט קטן: שעון, תכשיט, ספר</li></ul></div></section><section><div class="task"><div class="tag">משימה בכיתה</div><h3 class="display">מתקנים צילום גרוע</h3><ol><li>בזוגות: אחד מצלם את השני ב"ראיון" של חצי דקה, בכוונה בצורה הכי גרועה שאפשר: לאורך, מול חלון, עם רעש.</li><li>עכשיו מתקנים את כל ארבעת הכללים, ומצלמים שוב.</li><li>מראים לזוג אחר את שני הסרטונים. הם צריכים לזהות מה תוקן.</li></ol><div class="time">⏱ 15 דקות</div></div></section><section class="bridge"><h2 class="display">בשבוע הבא: מראיינים זה את זה</h2><p>יודעים לצלם. עכשיו נלמד את הדבר הכי קשה: להקשיב.</p></section><details class="teacher"><summary>למדריך: מבנה השיעור</summary><table><tr><td style="--c:var(--gold)">5 דק׳</td><td>פתיחה: שני צילומים של אותו ראיון</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>ראש מדבר ב"המשרד"</td></tr><tr><td style="--c:var(--gold)">15 דק׳</td><td>ארבעת הכללים: זווית, אור, סאונד ויציבות</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>צילומי אווירה ו"שולחן השף"</td></tr><tr><td style="--c:var(--gold)">15 דק׳</td><td>משימה: מתקנים צילום גרוע</td></tr></table><p>כדאי להכין מראש שני סרטונים קצרים של אותו אדם, אחד מצולם גרוע ואחד טוב, לפתיחת השיעור.</p></details>
+<div class="nav"><a href="roots-2.html">→ שיעור 2: בחירת המרואיין</a><a href="roots-4.html">שיעור 4: תרגול ראיון ←</a></div>
+</body>
+</html>

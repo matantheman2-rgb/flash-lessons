@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פרויקט שורשים · שיעור 1: מה זה תיעודי | תוכנית פלאש</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Heebo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#0d0d1a;--paper:#f2ede1;--gold:#e8b64a;--s1:#7fc8b8;--s2:#8fb4ff;--s3:#c79bff;--s4:#e0635a;--s5:#e8b64a;--muted:rgba(242,237,225,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo',sans-serif;background:var(--ink);color:var(--paper);direction:rtl;line-height:1.65}
+.display{font-family:'Rubik',sans-serif;font-weight:900}
+a{color:inherit}
+section{padding:80px 6vw}
+.wrap{max-width:960px;margin:0 auto}
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(127,200,184,.12),transparent 40%),radial-gradient(circle at 80% 30%,rgba(224,99,90,.12),transparent 40%),radial-gradient(circle at 50% 85%,rgba(232,182,74,.12),transparent 45%);pointer-events:none}
+.kicker{color:var(--gold);font-size:1.05em;margin-bottom:18px;position:relative}
+.hero h1{font-size:clamp(2.1em,5.6vw,4em);line-height:1.15;max-width:18ch;position:relative}
+.names{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px;position:relative}
+.names span{border:1px solid rgba(242,237,225,.25);border-radius:30px;padding:6px 18px;font-weight:600}
+.heroes{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:34px;position:relative}
+.hcard{width:min(28vw,300px);min-width:200px;margin:0}
+.hcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:2px solid rgba(242,237,225,.2);box-shadow:0 12px 40px rgba(0,0,0,.5);display:block;background:#1a1a2a}
+.hcard figcaption{margin-top:10px;font-family:'Rubik';font-weight:700;font-size:1.25em}
+.scroll{margin-top:50px;color:var(--muted);animation:b 2s infinite;position:relative}
+@keyframes b{50%{transform:translateY(10px)}}
+.answer{text-align:center;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.answer .lbl{color:var(--muted);margin-bottom:18px}
+.answer h2{font-size:clamp(1.9em,4.6vw,3.2em);line-height:1.2}
+.answer h2 span{color:var(--gold)}
+.answer p{color:var(--muted);max-width:52ch;margin-top:22px;font-size:1.08em}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:34px 34px}
+.card h3{font-size:1.7em;margin-bottom:12px}
+.card p{font-size:1.06em;color:rgba(242,237,225,.85)}
+.card p+p{margin-top:10px}
+.big-quote{font-size:1.25em;border-right:4px solid var(--gold);padding-right:16px;margin-top:16px;color:var(--paper)!important}
+.wn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.wn div{border-radius:14px;padding:22px}
+.wn .w{background:rgba(143,180,255,.1);border:1px solid rgba(143,180,255,.35)}
+.wn .n{background:rgba(232,182,74,.1);border:1px solid rgba(232,182,74,.4)}
+.wn b{display:block;font-family:'Rubik';font-size:1.25em;margin-bottom:6px}
+.wn .w b{color:var(--s2)}.wn .n b{color:var(--gold)}
+.arc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap;font-weight:700}
+.arc span{padding:8px 16px;border-radius:10px;background:rgba(255,255,255,.07)}
+.map{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.map div{flex:1;min-width:150px;text-align:center;border-radius:12px;padding:14px 8px;border-top:4px solid var(--c);background:rgba(255,255,255,.05)}
+.map b{display:block;font-family:'Rubik';color:var(--c);font-size:1.6em}
+.map small{color:var(--muted)}
+.stage{max-width:960px;margin:0 auto 26px;border-right:5px solid var(--c);background:rgba(255,255,255,.035);border-radius:4px 18px 18px 4px;padding:38px 36px}
+.stage .tag{font-family:'Rubik';font-weight:900;color:var(--c);font-size:.95em}
+.stage h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:4px 0 6px}
+.stage .q{color:var(--muted);font-size:1.05em;margin-bottom:18px}
+.po{font-size:1.08em}
+.po b{color:var(--c)}
+.vid{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:linear-gradient(135deg,#c0392b,#8e44ad);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px}
+.vid:hover{filter:brightness(1.1)}
+.alt{display:block;margin-top:8px;color:var(--muted);font-size:.85em}
+.act{font-size:.85em;color:var(--muted);margin-top:14px}
+.intro{text-align:center;padding:90px 6vw 30px}
+.intro h2{font-size:clamp(1.7em,3.6vw,2.5em)}
+.intro p{color:var(--muted);max-width:52ch;margin:10px auto 0}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:20px;font-size:1em}
+th{font-family:'Rubik';text-align:right;padding:10px 14px;color:var(--gold);font-size:1.1em}
+td{background:rgba(255,255,255,.05);padding:14px;vertical-align:top}
+td:first-child{border-radius:0 10px 10px 0;font-weight:700;color:var(--c);white-space:nowrap}
+td:last-child{border-radius:10px 0 0 10px}
+.vids{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.vids .vid{margin-top:0;font-size:.95em;padding:10px 16px}
+.bridge{text-align:center;padding:110px 6vw 130px}
+.bridge h2{font-size:clamp(1.7em,3.8vw,2.6em);max-width:24ch;margin:0 auto}
+.bridge p{color:var(--muted);max-width:50ch;margin:16px auto 0;font-size:1.08em}
+@media(max-width:700px){.wn{grid-template-columns:1fr}.stage,.card{padding:26px 20px}table{font-size:.9em}}
+
+.proj{display:inline-block;border:1px solid rgba(232,182,74,.5);color:var(--gold);border-radius:30px;padding:5px 16px;font-size:.92em;margin-bottom:18px;position:relative}
+.hero .sub{color:var(--muted);max-width:46ch;margin:20px auto 0;font-size:1.12em;position:relative}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:28px;position:relative}
+.dots i{width:30px;height:6px;border-radius:3px;background:rgba(242,237,225,.18)}
+.dots i.on{background:var(--gold)}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.ex{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--c,var(--gold));border-radius:14px;padding:22px}
+.ex b{display:block;font-family:'Rubik';font-size:1.25em;color:var(--c,var(--gold));margin-bottom:6px}
+.ex p{font-size:1em;color:rgba(242,237,225,.85)}
+.ex .vid{font-size:.9em;padding:9px 15px;margin-top:14px}
+.ask{margin-top:16px;padding:14px 18px;border-radius:12px;background:rgba(232,182,74,.1);border:1px dashed rgba(232,182,74,.5);font-weight:600}
+.ask:before{content:"שאלה לכיתה: ";color:var(--gold)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.bad,.good{border-radius:14px;padding:22px}
+.bad{background:rgba(224,99,90,.09);border:1px solid rgba(224,99,90,.4)}
+.good{background:rgba(127,200,184,.09);border:1px solid rgba(127,200,184,.4)}
+.bad b,.good b{display:block;font-family:'Rubik';font-size:1.2em;margin-bottom:8px}
+.bad b{color:var(--s4)}.good b{color:var(--s1)}
+.bad li,.good li{margin-right:18px;margin-top:4px}
+.task{max-width:960px;margin:0 auto;border-radius:20px;padding:40px 38px;background:linear-gradient(135deg,rgba(232,182,74,.16),rgba(224,99,90,.12));border:1px solid rgba(232,182,74,.45)}
+.task .tag{font-family:'Rubik';font-weight:900;color:var(--gold);letter-spacing:.5px}
+.task h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:6px 0 12px}
+.task ol,.task ul{margin-right:22px;font-size:1.08em}
+.task li{margin-top:8px}
+.task .time{display:inline-block;margin-top:16px;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:8px;font-weight:700}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.roles div{text-align:center;border-radius:14px;padding:18px 10px;background:rgba(255,255,255,.05);border-top:4px solid var(--c)}
+.roles b{display:block;font-family:'Rubik';font-size:1.3em;color:var(--c)}
+.roles span{font-size:.92em;color:var(--muted)}
+.list{list-style:none;margin-top:16px}
+.list li{padding:12px 16px;margin-top:8px;border-radius:10px;background:rgba(255,255,255,.05);border-right:4px solid var(--c,var(--gold))}
+.list li b{color:var(--c,var(--gold))}
+.qbank{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.qbank div{background:rgba(255,255,255,.05);border-radius:14px;padding:20px;border-top:4px solid var(--c)}
+.qbank b{font-family:'Rubik';color:var(--c);font-size:1.15em}
+.qbank ul{margin:8px 18px 0 0}
+.qbank li{margin-top:6px}
+.check{list-style:none;margin-top:16px;columns:2;column-gap:28px}
+.check li{padding:8px 0 8px 0;break-inside:avoid}
+.check li:before{content:"☐ ";color:var(--gold);font-size:1.2em}
+details.teacher{max-width:960px;margin:0 auto 70px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 26px}
+details.teacher summary{cursor:pointer;font-family:'Rubik';font-weight:700;color:var(--gold);font-size:1.1em}
+details.teacher table{margin-top:12px}
+details.teacher p{color:var(--muted);margin-top:10px}
+.nav{display:flex;justify-content:space-between;max-width:960px;margin:0 auto 60px;gap:12px}
+.nav a{text-decoration:none;padding:12px 20px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:700}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.fact{font-family:'Rubik';font-weight:900;font-size:clamp(2.2em,6vw,4em);color:var(--gold);line-height:1}
+@media(max-width:700px){.twocol{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr}.check{columns:1}.task{padding:28px 20px}}
+@media print{body{background:#fff;color:#000}.vid,.nav,details.teacher,.scroll{display:none}section{padding:20px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="proj">פרויקט שורשים · שיעור 1 מתוך 8 · מה זה תיעודי</div>
+  <h1 class="display">מה יותר מרגש: סיפור שהמציאו, או סיפור שקרה באמת?</h1>
+  <p class="sub">היום נגלה שהסיפורים הכי טובים לא תמיד נמצאים בהוליווד. לפעמים הם יושבים אצל סבתא בסלון.</p>
+  <div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+  <p class="scroll">⬇ גללו למטה</p>
+</section>
+<section class="answer"><div class="lbl">נתחיל בניסוי:</div><h2 class="display">ארבע דקות. <span>בלי מילה אחת.</span></h2><p>הפתיחה של "למעלה" מספרת חיים שלמים של זוג: היכרות, חתונה, חלומות, אכזבה ופרידה. אנשים בוכים בה בכל העולם, למרות שקרל ואלי אף פעם לא היו קיימים.</p></section><section><div class="wrap card"><h3 class="display">למה זה עובד?</h3><p>כי זה <b>מרגיש אמיתי</b>. יש שם חלום, יש קושי, יש החלטה, ויש זמן שעובר. בדיוק כמו בחיים של אנשים שאנחנו מכירים.</p><p>עכשיו תחשבו: אם סיפור מומצא מצליח לרגש ככה, מה קורה כשהסיפור <b>באמת קרה</b>?</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Up+married+life+opening+montage">▶ הפתיחה של "למעלה"</a><div class="ask">אילו רגעים בפתיחה הזאת יכלו לקרות גם במשפחה שלכם?</div></div></section><section class="answer"><div class="lbl">אז מה זה סרט תיעודי?</div><h2 class="display">סרט על <span>אנשים אמיתיים</span> ועל דברים שקרו באמת</h2><p>אבל זה לא אומר שהוא משעמם. סרט תיעודי טוב בנוי בדיוק כמו סרט עלילתי: יש לו דמות, יש לו בעיה, ויש לו התחלה, אמצע וסוף.</p></section><div class="intro"><h2 class="display">שלושה סרטים תיעודיים שמרגישים כמו מותחן</h2><p>כל אחד מהם מראה כלי אחר שנשתמש בו בפרויקט שלנו</p></div><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s1)"><div class="tag">דוגמה 1 · התעלומה</div><h3 class="display">מחפשים את שוגרמן</h3><p class="q">מה קורה כשמעריצים יוצאים לחפש זמר שכולם חושבים שמת?</p><div class="po"><p>בשנות ה־70 זמר אמריקאי בשם רודריגז הוציא שני אלבומים שאף אחד לא קנה. בלי שהוא ידע, בדרום אפריקה הוא הפך לכוכב ענק. שם סיפרו שהוא מת על הבמה. שני מעריצים החליטו לברר מה באמת קרה לו, ומצאו אותו חי, עובד בבנייה בדטרויט.</p><p style="margin-top:10px"><b>הכלי:</b> סרט תיעודי יכול להיבנות כמו <b>חקירה</b>. מתחילים משאלה, ומגלים את התשובה יחד עם הצופה.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Searching+for+Sugar+Man+trailer">▶ הטריילר</a></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s2)"><div class="tag">דוגמה 2 · הראיון והארכיון</div><h3 class="display">הריקוד האחרון</h3><p class="q">איך מספרים סיפור שקרה לפני 30 שנה?</p><div class="po"><p>סדרה על מייקל ג׳ורדן ושיקגו בולס. היוצרים לא יכלו לחזור בזמן, אז הם עשו שני דברים: <b>ראיינו</b> את מי שהיה שם, ושילבו <b>צילומים ישנים</b> מהתקופה. ג׳ורדן מספר היום, ואנחנו רואים את מה שהוא מתאר כפי שקרה אז.</p><p style="margin-top:10px"><b>הכלי:</b> ראיון של היום יחד עם תמונות וסרטונים מפעם. זה בדיוק מה שנעשה עם סבא וסבתא.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=The+Last+Dance+trailer+Netflix">▶ הטריילר</a></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s3)"><div class="tag">דוגמה 3 · הדמות</div><h3 class="display">המורה שלי, התמנון</h3><p class="q">האם סרט על בן אדם ותמנון יכול לגרום לכם לבכות?</p><div class="po"><p>במאי אחד מתחיל לצלול כל יום באותו מקום, ומתיידד עם תמנונית. במשך שנה הוא מצלם את הקשר ביניהם. הסרט זכה באוסקר, כי מתחת לסיפור על התמנון יש סיפור על אדם שמחפש את הדרך חזרה אל עצמו.</p><p style="margin-top:10px"><b>הכלי:</b> גם בסרט תיעודי יש <b>דמות שמשתנה</b>. מה שלמדנו על דמות בלתי נשכחת עובד גם כאן.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=My+Octopus+Teacher+trailer">▶ הטריילר</a></div></div></section><section><div class="wrap card"><h3 class="display">ארגז הכלים של סרט תיעודי</h3><ul class="list"><li style="--c:var(--s1)"><b>ראיון.</b> מישהו שהיה שם מספר במילים שלו.</li><li style="--c:var(--s2)"><b>ארכיון.</b> תמונות ישנות, מכתבים, מסמכים, סרטונים משפחתיים.</li><li style="--c:var(--s3)"><b>צילומי אווירה.</b> המקום, החפצים, הידיים, הבית. מה שרואים בזמן שמישהו מדבר.</li><li style="--c:var(--s4)"><b>מבנה.</b> התחלה, אמצע וסוף. בלי זה, אין סרט, יש רק הקלטה.</li></ul></div></section><section class="answer"><div class="lbl">ועכשיו, הפרויקט שלנו:</div><h2 class="display">פרויקט שורשים: <span>מאיפה באתי?</span></h2><p>כל אחד מכם יחקור את המוצא של המשפחה שלו: יראיין בן משפחה מבוגר, ויהפוך את הסיפור שלו לסרט תיעודי קצר. בסוף נעשה הקרנת בכורה, ואפשר יהיה להזמין את המרואיינים.</p></section><section><div class="wrap card"><h3 class="display">שתי דרכים לעבוד</h3><div class="twocol"><div class="good" style="background:rgba(143,180,255,.08);border-color:rgba(143,180,255,.4)"><b style="color:var(--s2)">אופציה א׳ · קבוצות</b>ארבעה תלמידים בקבוצה, ולכל אחד תפקיד, כמו בתעשייה. הקבוצה בוחרת סיפור משפחתי אחד ועושה עליו סרט.</div><div class="good"><b>אופציה ב׳ · יחידני</b>כל תלמיד מראיין בן משפחה שלו ומצלם בטלפון, בלי חלוקת תפקידים. אותו מהלך של שמונה שיעורים, וכל אחד מגיש סרט אישי.</div></div><div class="roles">
+<div style="--c:var(--s1)"><b>מראיין</b><span>מביא את בן המשפחה ומוביל את הראיון</span></div>
+<div style="--c:var(--s2)"><b>תחקירן</b><span>כותב שאלות, אוסף תמונות ומסמכים</span></div>
+<div style="--c:var(--s3)"><b>צלם</b><span>מצלם בטלפון מכמה זוויות</span></div>
+<div style="--c:var(--s4)"><b>עורך</b><span>עורך את הסרט בבית</span></div>
+</div><p style="margin-top:14px;color:var(--muted)">בעבודה יחידנית, כל תלמיד עושה את ארבעת התפקידים בעצמו.</p></div></section><section><div class="wrap card"><h3 class="display">לוח הזמנים</h3><div class="map"><div style="--c:var(--s1)"><b>1</b>מה זה תיעודי</div><div style="--c:var(--s2)"><b>2</b>בחירת המרואיין</div><div style="--c:var(--s3)"><b>3</b>צילום בטלפון</div><div style="--c:var(--s4)"><b>4</b>תרגול ראיון</div><div style="--c:var(--s1)"><b>5</b>הכנה לצילום</div><div style="--c:var(--s2)"><b>6</b>סדנת עריכה</div><div style="--c:var(--s3)"><b>7</b>שיעור גמיש</div><div style="--c:var(--gold)"><b>8</b>הקרנת בכורה</div></div><p style="margin-top:16px;text-align:center;color:var(--muted)">הצילום והעריכה נעשים בבית, בין השיעורים. הסרט הוא גם עבודת הסיום של המחצית.</p></div></section><section><div class="task"><div class="tag">משימה בכיתה</div><h3 class="display">מה אני כבר יודע על המשפחה שלי?</h3><ol><li>כתבו שלושה דברים שאתם יודעים על המקום שהמשפחה שלכם הגיעה ממנו.</li><li>כתבו דבר אחד שתמיד רציתם לדעת ואף פעם לא שאלתם.</li><li>מי במשפחה הכי יודע את התשובה?</li></ol><p style="margin-top:14px">בקבוצות: שתפו זה את זה, ותחליטו על התפקידים לפי מה שכל אחד אוהב לעשות.</p><div class="time">⏱ 10 דקות</div></div></section><section class="bridge"><h2 class="display">בשבוע הבא: את מי מראיינים?</h2><p>לכל משפחה יש סיפור. בשיעור הבא נלמד איך מוצאים אותו, ואיך שואלים את השאלה שפותחת אותו.</p></section><details class="teacher"><summary>למדריך: מבנה השיעור</summary><table><tr><td style="--c:var(--gold)">5 דק׳</td><td>פתיחה: הפתיחה של "למעלה" ושאלה לכיתה</td></tr><tr><td style="--c:var(--gold)">10 דק׳</td><td>מה זה תיעודי, ושלוש הדוגמאות (טריילר אחד לפחות)</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>ארגז הכלים</td></tr><tr><td style="--c:var(--gold)">10 דק׳</td><td>הצגת הפרויקט, שתי האופציות והתפקידים</td></tr><tr><td style="--c:var(--gold)">10 דק׳</td><td>משימה בכיתה וחלוקה לקבוצות</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>סיכום ומה בשבוע הבא</td></tr></table><p>כדאי להחליט מראש אם הכיתה עובדת בקבוצות או יחידני. בכיתה גדולה הקבוצות חוסכות זמן הקרנה בסוף.</p></details>
+<div class="nav"><a href="program.html">→ למדריך התוכנית</a><a href="roots-2.html">שיעור 2: בחירת המרואיין ←</a></div>
+</body>
+</html>

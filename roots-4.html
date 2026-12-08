@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פרויקט שורשים · שיעור 4: תרגול ראיון | תוכנית פלאש</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Heebo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#0d0d1a;--paper:#f2ede1;--gold:#e8b64a;--s1:#7fc8b8;--s2:#8fb4ff;--s3:#c79bff;--s4:#e0635a;--s5:#e8b64a;--muted:rgba(242,237,225,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo',sans-serif;background:var(--ink);color:var(--paper);direction:rtl;line-height:1.65}
+.display{font-family:'Rubik',sans-serif;font-weight:900}
+a{color:inherit}
+section{padding:80px 6vw}
+.wrap{max-width:960px;margin:0 auto}
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(127,200,184,.12),transparent 40%),radial-gradient(circle at 80% 30%,rgba(224,99,90,.12),transparent 40%),radial-gradient(circle at 50% 85%,rgba(232,182,74,.12),transparent 45%);pointer-events:none}
+.kicker{color:var(--gold);font-size:1.05em;margin-bottom:18px;position:relative}
+.hero h1{font-size:clamp(2.1em,5.6vw,4em);line-height:1.15;max-width:18ch;position:relative}
+.names{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px;position:relative}
+.names span{border:1px solid rgba(242,237,225,.25);border-radius:30px;padding:6px 18px;font-weight:600}
+.heroes{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:34px;position:relative}
+.hcard{width:min(28vw,300px);min-width:200px;margin:0}
+.hcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:2px solid rgba(242,237,225,.2);box-shadow:0 12px 40px rgba(0,0,0,.5);display:block;background:#1a1a2a}
+.hcard figcaption{margin-top:10px;font-family:'Rubik';font-weight:700;font-size:1.25em}
+.scroll{margin-top:50px;color:var(--muted);animation:b 2s infinite;position:relative}
+@keyframes b{50%{transform:translateY(10px)}}
+.answer{text-align:center;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.answer .lbl{color:var(--muted);margin-bottom:18px}
+.answer h2{font-size:clamp(1.9em,4.6vw,3.2em);line-height:1.2}
+.answer h2 span{color:var(--gold)}
+.answer p{color:var(--muted);max-width:52ch;margin-top:22px;font-size:1.08em}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:34px 34px}
+.card h3{font-size:1.7em;margin-bottom:12px}
+.card p{font-size:1.06em;color:rgba(242,237,225,.85)}
+.card p+p{margin-top:10px}
+.big-quote{font-size:1.25em;border-right:4px solid var(--gold);padding-right:16px;margin-top:16px;color:var(--paper)!important}
+.wn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.wn div{border-radius:14px;padding:22px}
+.wn .w{background:rgba(143,180,255,.1);border:1px solid rgba(143,180,255,.35)}
+.wn .n{background:rgba(232,182,74,.1);border:1px solid rgba(232,182,74,.4)}
+.wn b{display:block;font-family:'Rubik';font-size:1.25em;margin-bottom:6px}
+.wn .w b{color:var(--s2)}.wn .n b{color:var(--gold)}
+.arc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap;font-weight:700}
+.arc span{padding:8px 16px;border-radius:10px;background:rgba(255,255,255,.07)}
+.map{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.map div{flex:1;min-width:150px;text-align:center;border-radius:12px;padding:14px 8px;border-top:4px solid var(--c);background:rgba(255,255,255,.05)}
+.map b{display:block;font-family:'Rubik';color:var(--c);font-size:1.6em}
+.map small{color:var(--muted)}
+.stage{max-width:960px;margin:0 auto 26px;border-right:5px solid var(--c);background:rgba(255,255,255,.035);border-radius:4px 18px 18px 4px;padding:38px 36px}
+.stage .tag{font-family:'Rubik';font-weight:900;color:var(--c);font-size:.95em}
+.stage h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:4px 0 6px}
+.stage .q{color:var(--muted);font-size:1.05em;margin-bottom:18px}
+.po{font-size:1.08em}
+.po b{color:var(--c)}
+.vid{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:linear-gradient(135deg,#c0392b,#8e44ad);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px}
+.vid:hover{filter:brightness(1.1)}
+.alt{display:block;margin-top:8px;color:var(--muted);font-size:.85em}
+.act{font-size:.85em;color:var(--muted);margin-top:14px}
+.intro{text-align:center;padding:90px 6vw 30px}
+.intro h2{font-size:clamp(1.7em,3.6vw,2.5em)}
+.intro p{color:var(--muted);max-width:52ch;margin:10px auto 0}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:20px;font-size:1em}
+th{font-family:'Rubik';text-align:right;padding:10px 14px;color:var(--gold);font-size:1.1em}
+td{background:rgba(255,255,255,.05);padding:14px;vertical-align:top}
+td:first-child{border-radius:0 10px 10px 0;font-weight:700;color:var(--c);white-space:nowrap}
+td:last-child{border-radius:10px 0 0 10px}
+.vids{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.vids .vid{margin-top:0;font-size:.95em;padding:10px 16px}
+.bridge{text-align:center;padding:110px 6vw 130px}
+.bridge h2{font-size:clamp(1.7em,3.8vw,2.6em);max-width:24ch;margin:0 auto}
+.bridge p{color:var(--muted);max-width:50ch;margin:16px auto 0;font-size:1.08em}
+@media(max-width:700px){.wn{grid-template-columns:1fr}.stage,.card{padding:26px 20px}table{font-size:.9em}}
+
+.proj{display:inline-block;border:1px solid rgba(232,182,74,.5);color:var(--gold);border-radius:30px;padding:5px 16px;font-size:.92em;margin-bottom:18px;position:relative}
+.hero .sub{color:var(--muted);max-width:46ch;margin:20px auto 0;font-size:1.12em;position:relative}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:28px;position:relative}
+.dots i{width:30px;height:6px;border-radius:3px;background:rgba(242,237,225,.18)}
+.dots i.on{background:var(--gold)}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.ex{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--c,var(--gold));border-radius:14px;padding:22px}
+.ex b{display:block;font-family:'Rubik';font-size:1.25em;color:var(--c,var(--gold));margin-bottom:6px}
+.ex p{font-size:1em;color:rgba(242,237,225,.85)}
+.ex .vid{font-size:.9em;padding:9px 15px;margin-top:14px}
+.ask{margin-top:16px;padding:14px 18px;border-radius:12px;background:rgba(232,182,74,.1);border:1px dashed rgba(232,182,74,.5);font-weight:600}
+.ask:before{content:"שאלה לכיתה: ";color:var(--gold)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.bad,.good{border-radius:14px;padding:22px}
+.bad{background:rgba(224,99,90,.09);border:1px solid rgba(224,99,90,.4)}
+.good{background:rgba(127,200,184,.09);border:1px solid rgba(127,200,184,.4)}
+.bad b,.good b{display:block;font-family:'Rubik';font-size:1.2em;margin-bottom:8px}
+.bad b{color:var(--s4)}.good b{color:var(--s1)}
+.bad li,.good li{margin-right:18px;margin-top:4px}
+.task{max-width:960px;margin:0 auto;border-radius:20px;padding:40px 38px;background:linear-gradient(135deg,rgba(232,182,74,.16),rgba(224,99,90,.12));border:1px solid rgba(232,182,74,.45)}
+.task .tag{font-family:'Rubik';font-weight:900;color:var(--gold);letter-spacing:.5px}
+.task h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:6px 0 12px}
+.task ol,.task ul{margin-right:22px;font-size:1.08em}
+.task li{margin-top:8px}
+.task .time{display:inline-block;margin-top:16px;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:8px;font-weight:700}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.roles div{text-align:center;border-radius:14px;padding:18px 10px;background:rgba(255,255,255,.05);border-top:4px solid var(--c)}
+.roles b{display:block;font-family:'Rubik';font-size:1.3em;color:var(--c)}
+.roles span{font-size:.92em;color:var(--muted)}
+.list{list-style:none;margin-top:16px}
+.list li{padding:12px 16px;margin-top:8px;border-radius:10px;background:rgba(255,255,255,.05);border-right:4px solid var(--c,var(--gold))}
+.list li b{color:var(--c,var(--gold))}
+.qbank{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.qbank div{background:rgba(255,255,255,.05);border-radius:14px;padding:20px;border-top:4px solid var(--c)}
+.qbank b{font-family:'Rubik';color:var(--c);font-size:1.15em}
+.qbank ul{margin:8px 18px 0 0}
+.qbank li{margin-top:6px}
+.check{list-style:none;margin-top:16px;columns:2;column-gap:28px}
+.check li{padding:8px 0 8px 0;break-inside:avoid}
+.check li:before{content:"☐ ";color:var(--gold);font-size:1.2em}
+details.teacher{max-width:960px;margin:0 auto 70px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 26px}
+details.teacher summary{cursor:pointer;font-family:'Rubik';font-weight:700;color:var(--gold);font-size:1.1em}
+details.teacher table{margin-top:12px}
+details.teacher p{color:var(--muted);margin-top:10px}
+.nav{display:flex;justify-content:space-between;max-width:960px;margin:0 auto 60px;gap:12px}
+.nav a{text-decoration:none;padding:12px 20px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:700}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.fact{font-family:'Rubik';font-weight:900;font-size:clamp(2.2em,6vw,4em);color:var(--gold);line-height:1}
+@media(max-width:700px){.twocol{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr}.check{columns:1}.task{padding:28px 20px}}
+@media print{body{background:#fff;color:#000}.vid,.nav,details.teacher,.scroll{display:none}section{padding:20px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="proj">פרויקט שורשים · שיעור 4 מתוך 8 · תרגול ראיון</div>
+  <h1 class="display">הראיון הכי טוב הוא זה שבו המרואיין שוכח שיש מצלמה</h1>
+  <p class="sub">היום כל אחד יהיה גם מראיין וגם מרואיין. ונגלה שהכלי הכי חזק בראיון הוא שתיקה.</p>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+  <p class="scroll">⬇ גללו למטה</p>
+</section>
+<section class="answer"><div class="lbl">נתחיל בסיפור אמיתי:</div><h2 class="display">שעות של ראיונות. <span>רגע אחד</span> שנכנס להיסטוריה</h2><p>ב־1977 מגיש טלוויזיה בריטי בשם דייוויד פרוסט ראיין את ריצ׳רד ניקסון, הנשיא האמריקאי שהתפטר אחרי שערוריית ווטרגייט. במשך ימים ניקסון שלט בראיון ועקף כל שאלה. ואז, במפגש האחרון, פרוסט הגיע מוכן יותר, הקשיב, ולא הרפה מהשאלה.</p></section><section><div class="wrap card"><h3 class="display">פרוסט/ניקסון</h3><p>על הראיון הזה נעשה סרט שלם. הרגע החשוב בו הוא לא שאלה מבריקה, אלא סבלנות: פרוסט נותן לניקסון לדבר, שואל שוב, ולא מוותר. וניקסון אומר דברים שאף אחד לא ציפה לשמוע.</p><p class="big-quote">מראיין טוב לא מדבר הרבה. הוא מקשיב, ושואל שוב.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Frost+Nixon+movie+interview+scene">▶ הסצנה מהסרט</a></div></section><div class="intro"><h2 class="display">חמשת הטריקים של מראיין טוב</h2><p>אלה הכלים שמשתמשים בהם עיתונאים ובמאים תיעודיים</p></div><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s1)"><div class="tag">טריק 1</div><h3 class="display">ספר לי עוד</h3><p class="q">שאלת ההמשך היא השאלה הכי חשובה</p><div class="po"><p>המרואיין אומר "היה קשה". רוב האנשים עוברים לשאלה הבאה. מראיין טוב שואל: <b>"קשה איך? ספר לי על רגע אחד."</b> שם נמצא הסיפור.</p></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s2)"><div class="tag">טריק 2</div><h3 class="display">השתיקה</h3><p class="q">לספור בראש עד חמש</p><div class="po"><p>כשהמרואיין מסיים לענות, אל תמהרו לשאלה הבאה. ספרו בראש עד חמש. הרבה פעמים הוא ימשיך לבד, ודווקא אז יגיע הדבר הכי אמיתי.</p></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s3)"><div class="tag">טריק 3</div><h3 class="display">לבקש פרטים</h3><p class="q">צבע, ריח, קול</p><div class="po"><p>"איך נראה הבית?" "מה היה הריח במטבח?" "מה אמא שלך אמרה כששמעה?" פרטים קטנים הופכים זיכרון כללי לסצנה שאפשר לראות.</p></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s4)"><div class="tag">טריק 4</div><h3 class="display">משפט מלא</h3><p class="q">כי את הקול שלכם חותכים</p><div class="po"><p>בעריכה נוריד את השאלות שלכם, ונשאיר רק את המרואיין. לכן מבקשים ממנו לענות במשפט מלא: לא "בשנת 1990", אלא <b>"עליתי לארץ בשנת 1990"</b>. מסבירים לו את זה לפני שמתחילים.</p></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--gold)"><div class="tag">טריק 5</div><h3 class="display">לא לקטוע</h3><p class="q">גם כשמתחשק</p><div class="po"><p>אל תגידו "כן" או "וואו" בזמן שהוא מדבר, כי זה נשמע בהקלטה. מהנהנים בראש ומחייכים. ואם הוא סטה מהנושא, מחכים שיסיים, ואז חוזרים בעדינות.</p></div></div></section><section><div class="wrap card"><h3 class="display">דוגמה מהעולם: אנשי ניו יורק</h3><p>צלם בשם ברנדון סטנטון התחיל לעצור אנשים זרים ברחובות ניו יורק, לצלם אותם ולשאול אותם שאלה אחת. היום עוקבים אחריו מיליונים. הסוד שלו: שאלות פשוטות, הקשבה אמיתית, והרבה סבלנות.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Humans+of+New+York+Brandon+Stanton+how+he+interviews">▶ איך הוא מראיין</a><div class="ask">מה לדעתכם השאלה הכי טובה לשאול אדם זר כדי לשמוע סיפור?</div></div></section><section><div class="task"><div class="tag">משימה בכיתה</div><h3 class="display">מראיינים זה את זה</h3><ol><li>בזוגות. הנושא: <b>"הזיכרון הכי מוקדם שלי"</b>.</li><li>אחד מראיין ארבע דקות, השני מצלם לפי ארבעת הכללים מהשיעור הקודם. אחר כך מתחלפים.</li><li>חובה להשתמש לפחות פעם אחת ב"ספר לי עוד", ופעם אחת בשתיקה של חמש שניות.</li><li>בסוף נצפה יחד בשניים או שלושה ראיונות ונגיד מה עבד.</li></ol><p style="margin-top:14px">בקבוצות: המראיין מראיין, הצלם מצלם, והתחקירן והעורך כותבים מה היו הרגעים הכי טובים. בפעם הבאה מתחלפים, כדי שכולם יתנסו.</p><div class="time">⏱ 25 דקות</div></div></section><section><div class="wrap card"><h3 class="display">אחרי התרגול: מה למדנו?</h3><ul class="list"><li><b>מה הפתיע אתכם</b> בתשובות של בן הזוג?</li><li><b>איפה הייתה שתיקה</b>, ומה יצא ממנה?</li><li><b>איזו שאלה</b> הייתם משנים בראיון האמיתי?</li></ul></div></section><section class="bridge"><h2 class="display">בשבוע הבא: מתכוננים ליום הצילום</h2><p>עכשיו אתם יודעים לשאול, לצלם ולהקשיב. נשאר רק לתכנן את הראיון האמיתי.</p></section><details class="teacher"><summary>למדריך: מבנה השיעור</summary><table><tr><td style="--c:var(--gold)">7 דק׳</td><td>פתיחה: סיפור פרוסט וניקסון</td></tr><tr><td style="--c:var(--gold)">10 דק׳</td><td>חמשת הטריקים</td></tr><tr><td style="--c:var(--gold)">3 דק׳</td><td>אנשי ניו יורק</td></tr><tr><td style="--c:var(--gold)">20 דק׳</td><td>משימה: ראיונות בזוגות</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>צפייה בשניים או שלושה ראיונות ומשוב</td></tr></table><p>כדאי לשמור את הסרטונים מהתרגול. הם ישמשו חומר לתרגול עריכה בשיעור 6, למי שעוד לא צילם את הראיון שלו.</p></details>
+<div class="nav"><a href="roots-3.html">→ שיעור 3: צילום בטלפון</a><a href="roots-5.html">שיעור 5: הכנה לצילום ←</a></div>
+</body>
+</html>

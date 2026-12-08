@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>פרויקט שורשים · שיעור 2: בחירת המרואיין | תוכנית פלאש</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Heebo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>:root{--ink:#0d0d1a;--paper:#f2ede1;--gold:#e8b64a;--s1:#7fc8b8;--s2:#8fb4ff;--s3:#c79bff;--s4:#e0635a;--s5:#e8b64a;--muted:rgba(242,237,225,.62)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Heebo',sans-serif;background:var(--ink);color:var(--paper);direction:rtl;line-height:1.65}
+.display{font-family:'Rubik',sans-serif;font-weight:900}
+a{color:inherit}
+section{padding:80px 6vw}
+.wrap{max-width:960px;margin:0 auto}
+.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(127,200,184,.12),transparent 40%),radial-gradient(circle at 80% 30%,rgba(224,99,90,.12),transparent 40%),radial-gradient(circle at 50% 85%,rgba(232,182,74,.12),transparent 45%);pointer-events:none}
+.kicker{color:var(--gold);font-size:1.05em;margin-bottom:18px;position:relative}
+.hero h1{font-size:clamp(2.1em,5.6vw,4em);line-height:1.15;max-width:18ch;position:relative}
+.names{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px;position:relative}
+.names span{border:1px solid rgba(242,237,225,.25);border-radius:30px;padding:6px 18px;font-weight:600}
+.heroes{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:34px;position:relative}
+.hcard{width:min(28vw,300px);min-width:200px;margin:0}
+.hcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:2px solid rgba(242,237,225,.2);box-shadow:0 12px 40px rgba(0,0,0,.5);display:block;background:#1a1a2a}
+.hcard figcaption{margin-top:10px;font-family:'Rubik';font-weight:700;font-size:1.25em}
+.scroll{margin-top:50px;color:var(--muted);animation:b 2s infinite;position:relative}
+@keyframes b{50%{transform:translateY(10px)}}
+.answer{text-align:center;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.answer .lbl{color:var(--muted);margin-bottom:18px}
+.answer h2{font-size:clamp(1.9em,4.6vw,3.2em);line-height:1.2}
+.answer h2 span{color:var(--gold)}
+.answer p{color:var(--muted);max-width:52ch;margin-top:22px;font-size:1.08em}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:34px 34px}
+.card h3{font-size:1.7em;margin-bottom:12px}
+.card p{font-size:1.06em;color:rgba(242,237,225,.85)}
+.card p+p{margin-top:10px}
+.big-quote{font-size:1.25em;border-right:4px solid var(--gold);padding-right:16px;margin-top:16px;color:var(--paper)!important}
+.wn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.wn div{border-radius:14px;padding:22px}
+.wn .w{background:rgba(143,180,255,.1);border:1px solid rgba(143,180,255,.35)}
+.wn .n{background:rgba(232,182,74,.1);border:1px solid rgba(232,182,74,.4)}
+.wn b{display:block;font-family:'Rubik';font-size:1.25em;margin-bottom:6px}
+.wn .w b{color:var(--s2)}.wn .n b{color:var(--gold)}
+.arc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap;font-weight:700}
+.arc span{padding:8px 16px;border-radius:10px;background:rgba(255,255,255,.07)}
+.map{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.map div{flex:1;min-width:150px;text-align:center;border-radius:12px;padding:14px 8px;border-top:4px solid var(--c);background:rgba(255,255,255,.05)}
+.map b{display:block;font-family:'Rubik';color:var(--c);font-size:1.6em}
+.map small{color:var(--muted)}
+.stage{max-width:960px;margin:0 auto 26px;border-right:5px solid var(--c);background:rgba(255,255,255,.035);border-radius:4px 18px 18px 4px;padding:38px 36px}
+.stage .tag{font-family:'Rubik';font-weight:900;color:var(--c);font-size:.95em}
+.stage h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:4px 0 6px}
+.stage .q{color:var(--muted);font-size:1.05em;margin-bottom:18px}
+.po{font-size:1.08em}
+.po b{color:var(--c)}
+.vid{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:linear-gradient(135deg,#c0392b,#8e44ad);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px}
+.vid:hover{filter:brightness(1.1)}
+.alt{display:block;margin-top:8px;color:var(--muted);font-size:.85em}
+.act{font-size:.85em;color:var(--muted);margin-top:14px}
+.intro{text-align:center;padding:90px 6vw 30px}
+.intro h2{font-size:clamp(1.7em,3.6vw,2.5em)}
+.intro p{color:var(--muted);max-width:52ch;margin:10px auto 0}
+table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:20px;font-size:1em}
+th{font-family:'Rubik';text-align:right;padding:10px 14px;color:var(--gold);font-size:1.1em}
+td{background:rgba(255,255,255,.05);padding:14px;vertical-align:top}
+td:first-child{border-radius:0 10px 10px 0;font-weight:700;color:var(--c);white-space:nowrap}
+td:last-child{border-radius:10px 0 0 10px}
+.vids{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.vids .vid{margin-top:0;font-size:.95em;padding:10px 16px}
+.bridge{text-align:center;padding:110px 6vw 130px}
+.bridge h2{font-size:clamp(1.7em,3.8vw,2.6em);max-width:24ch;margin:0 auto}
+.bridge p{color:var(--muted);max-width:50ch;margin:16px auto 0;font-size:1.08em}
+@media(max-width:700px){.wn{grid-template-columns:1fr}.stage,.card{padding:26px 20px}table{font-size:.9em}}
+
+.proj{display:inline-block;border:1px solid rgba(232,182,74,.5);color:var(--gold);border-radius:30px;padding:5px 16px;font-size:.92em;margin-bottom:18px;position:relative}
+.hero .sub{color:var(--muted);max-width:46ch;margin:20px auto 0;font-size:1.12em;position:relative}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:28px;position:relative}
+.dots i{width:30px;height:6px;border-radius:3px;background:rgba(242,237,225,.18)}
+.dots i.on{background:var(--gold)}
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
+.ex{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--c,var(--gold));border-radius:14px;padding:22px}
+.ex b{display:block;font-family:'Rubik';font-size:1.25em;color:var(--c,var(--gold));margin-bottom:6px}
+.ex p{font-size:1em;color:rgba(242,237,225,.85)}
+.ex .vid{font-size:.9em;padding:9px 15px;margin-top:14px}
+.ask{margin-top:16px;padding:14px 18px;border-radius:12px;background:rgba(232,182,74,.1);border:1px dashed rgba(232,182,74,.5);font-weight:600}
+.ask:before{content:"שאלה לכיתה: ";color:var(--gold)}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.bad,.good{border-radius:14px;padding:22px}
+.bad{background:rgba(224,99,90,.09);border:1px solid rgba(224,99,90,.4)}
+.good{background:rgba(127,200,184,.09);border:1px solid rgba(127,200,184,.4)}
+.bad b,.good b{display:block;font-family:'Rubik';font-size:1.2em;margin-bottom:8px}
+.bad b{color:var(--s4)}.good b{color:var(--s1)}
+.bad li,.good li{margin-right:18px;margin-top:4px}
+.task{max-width:960px;margin:0 auto;border-radius:20px;padding:40px 38px;background:linear-gradient(135deg,rgba(232,182,74,.16),rgba(224,99,90,.12));border:1px solid rgba(232,182,74,.45)}
+.task .tag{font-family:'Rubik';font-weight:900;color:var(--gold);letter-spacing:.5px}
+.task h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:6px 0 12px}
+.task ol,.task ul{margin-right:22px;font-size:1.08em}
+.task li{margin-top:8px}
+.task .time{display:inline-block;margin-top:16px;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:8px;font-weight:700}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.roles div{text-align:center;border-radius:14px;padding:18px 10px;background:rgba(255,255,255,.05);border-top:4px solid var(--c)}
+.roles b{display:block;font-family:'Rubik';font-size:1.3em;color:var(--c)}
+.roles span{font-size:.92em;color:var(--muted)}
+.list{list-style:none;margin-top:16px}
+.list li{padding:12px 16px;margin-top:8px;border-radius:10px;background:rgba(255,255,255,.05);border-right:4px solid var(--c,var(--gold))}
+.list li b{color:var(--c,var(--gold))}
+.qbank{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
+.qbank div{background:rgba(255,255,255,.05);border-radius:14px;padding:20px;border-top:4px solid var(--c)}
+.qbank b{font-family:'Rubik';color:var(--c);font-size:1.15em}
+.qbank ul{margin:8px 18px 0 0}
+.qbank li{margin-top:6px}
+.check{list-style:none;margin-top:16px;columns:2;column-gap:28px}
+.check li{padding:8px 0 8px 0;break-inside:avoid}
+.check li:before{content:"☐ ";color:var(--gold);font-size:1.2em}
+details.teacher{max-width:960px;margin:0 auto 70px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 26px}
+details.teacher summary{cursor:pointer;font-family:'Rubik';font-weight:700;color:var(--gold);font-size:1.1em}
+details.teacher table{margin-top:12px}
+details.teacher p{color:var(--muted);margin-top:10px}
+.nav{display:flex;justify-content:space-between;max-width:960px;margin:0 auto 60px;gap:12px}
+.nav a{text-decoration:none;padding:12px 20px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:700}
+.nav a:hover{background:rgba(255,255,255,.14)}
+.fact{font-family:'Rubik';font-weight:900;font-size:clamp(2.2em,6vw,4em);color:var(--gold);line-height:1}
+@media(max-width:700px){.twocol{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr}.check{columns:1}.task{padding:28px 20px}}
+@media print{body{background:#fff;color:#000}.vid,.nav,details.teacher,.scroll{display:none}section{padding:20px}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="proj">פרויקט שורשים · שיעור 2 מתוך 8 · בחירת המרואיין</div>
+  <h1 class="display">לכל סבתא יש סיפור שאף אחד עוד לא שמע</h1>
+  <p class="sub">היום נבחר את מי לראיין, ונלמד לשאול את השאלה שפותחת את הסיפור.</p>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+  <p class="scroll">⬇ גללו למטה</p>
+</section>
+<section class="answer"><div class="lbl">נתחיל בקוקו:</div><h2 class="display">מיגל חשב שהוא <span>יודע הכול</span> על המשפחה שלו</h2><p>הוא גדל עם תמונה על המזבח המשפחתי, תמונה שהפנים בה תלושות. רק כשהוא מתחיל לשאול שאלות, הוא מגלה מי האיש שבתמונה, ושכל מה שסיפרו לו היה רק חצי מהאמת.</p></section><section><div class="wrap card"><h3 class="display">מה למדנו ממיגל?</h3><p>הסיפור הכי חשוב במשפחה של מיגל היה אצל <b>מאמא קוקו</b>, הסבתא רבה שכמעט כבר לא מדברת. אף אחד לא חשב לשאול אותה.</p><p>זה קורה בהרבה משפחות. הסיפורים נמצאים אצל המבוגרים, ואם לא נשאל אותם, הם ילכו לאיבוד.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Coco+Mama+Coco+Remember+Me+scene">▶ הסצנה עם מאמא קוקו</a><div class="ask">יש במשפחה שלכם "מאמא קוקו"? מישהו שיודע דברים שאף אחד אחר לא יודע?</div></div></section><div class="intro"><h2 class="display">את מי מראיינים?</h2><p>מבוגר עם סיפור. הנה שלושה סוגים של סיפורים שעושים סרט טוב</p></div><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s1)"><div class="tag">סיפור של עלייה</div><h3 class="display">הדרך לכאן</h3><p class="q">מישהו שעלה לארץ, או עבר ממקום למקום</p><div class="po"><p>איך היה לעזוב בית? מה לקחו איתם? מה היה הדבר הראשון שראו כשהגיעו? סיפורי עלייה מלאים ברגעים של <b>החלטה גורלית</b>: לעזוב או להישאר.</p><p style="margin-top:10px"><b>מהקולנוע:</b> ב"אנקנטו" אבואלה מסתירה במשך שנים את הסיפור של הבריחה מהכפר. כשהיא סוף סוף מספרת אותו ליד הנהר, כל המשפחה מבינה למה היא כמו שהיא.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Encanto+Dos+Oruguitas+Abuela+story+scene">▶ הסצנה ליד הנהר</a></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s2)"><div class="tag">סיפור של מקום</div><h3 class="display">הבית שגדלתי בו</h3><p class="q">מישהו שזוכר מקום שכבר לא קיים, או שהשתנה לגמרי</p><div class="po"><p>שכונה, כפר, עיר בחו״ל, קיבוץ. איך נראה הרחוב? מה שיחקו? מה הריח? מקום הוא דמות בפני עצמו.</p><p style="margin-top:10px"><b>מהקולנוע:</b> ב"דג גדול" האבא מספר לבן שלו כל החיים סיפורים מוגזמים על העיירה שבה גדל. רק בסוף הבן מגלה כמה מהם היו אמיתיים.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Big+Fish+trailer+Tim+Burton">▶ הטריילר</a></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s3)"><div class="tag">סיפור של תקופה</div><h3 class="display">איך זה היה פעם</h3><p class="q">מישהו שחי בתקופה אחרת לגמרי</p><div class="po"><p>ילדות בלי טלפונים, צבא, מלחמה, הקמה של משהו, עבודה ראשונה. לפעמים הסיפור הכי מעניין הוא דווקא היומיום: מה אכלו, איך דיברו, ממה פחדו.</p><p style="margin-top:10px"><b>מהקולנוע:</b> סטיבן ספילברג עשה את "הפייבלמנים" על המשפחה שלו עצמו, על הילדות שלו ועל ההורים שלו. אחרי חמישים שנה של סרטים, הסיפור שהכי רצה לספר היה הסיפור של הבית.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=The+Fabelmans+trailer">▶ הטריילר</a></div></div></section><section><div class="wrap card"><h3 class="display">איך שואלים: סגורה מול פתוחה</h3><div class="twocol"><div class="bad"><b>שאלה סגורה</b>התשובה היא מילה אחת, והשיחה נגמרת.<ul><li>איפה נולדת?</li><li>היה לך קשה?</li><li>אהבת את הבית?</li></ul></div><div class="good"><b>שאלה פתוחה</b>התשובה היא סיפור.<ul><li>ספר לי על הבית שגדלת בו.</li><li>מה אתה זוכר מהיום שעזבתם?</li><li>איך נראה יום רגיל כשהיית בגיל שלי?</li></ul></div></div><p class="big-quote">הסוד: לבקש <b>סיפור</b>, לא תשובה. "ספר לי על..." עובד כמעט תמיד.</p></div></section><section><div class="wrap card"><h3 class="display">מחפשים את הסיפור בתוך הסיפור</h3><p>זוכרים מה למדנו בתסריטאות? דמות בלתי נשכחת, אירוע מחולל והחלטה גורלית. בראיון אנחנו מחפשים בדיוק את אותם שלושה דברים:</p><div class="map"><div style="--c:var(--s1)"><b>הדמות</b>מי הוא היה<br><small>כשהיה בגילכם</small></div><div style="--c:var(--s4)"><b>האירוע</b>הרגע שהכול השתנה<br><small>עלייה, מלחמה, פגישה</small></div><div style="--c:var(--s2)"><b>ההחלטה</b>מה הוא בחר<br><small>ומה זה עלה לו</small></div></div></div></section><section><div class="wrap card"><h3 class="display">בנק שאלות לדוגמה</h3><div class="qbank"><div style="--c:var(--s1)"><b>פתיחה וילדות</b><ul><li>ספר לי על הבית שגדלת בו.</li><li>מה היה המשחק הכי אהוב עליך?</li><li>איך קראו לך כשהיית ילד, ולמה?</li></ul></div><div style="--c:var(--s4)"><b>הרגע שהכול השתנה</b><ul><li>היה רגע אחד שאחריו החיים היו אחרים?</li><li>מה אתה זוכר מהיום ש...?</li><li>ממה הכי פחדת אז?</li></ul></div><div style="--c:var(--s2)"><b>ההחלטה</b><ul><li>מי החליט, ואיך?</li><li>מה השארתם מאחור?</li><li>היום, היית מחליט אותו דבר?</li></ul></div><div style="--c:var(--s3)"><b>חפץ ותמונה</b><ul><li>יש חפץ שנשאר מאז?</li><li>תספר לי על התמונה הזאת.</li><li>מי האנשים שבה?</li></ul></div><div style="--c:var(--gold)"><b>סיום</b><ul><li>מה היית רוצה שהנכדים שלך יידעו?</li><li>מה למדת שלא לומדים בבית ספר?</li><li>יש משהו ששכחתי לשאול?</li></ul></div></div></div></section><section><div class="wrap card"><h3 class="display">רגע של רגישות</h3><p>לפעמים מאחורי סיפור משפחתי יש כאב: מלחמה, אובדן, פרידה. זה בסדר.</p><ul class="list"><li><b>מבקשים רשות</b> לפני שמצלמים, ומסבירים שזה לפרויקט בבית הספר.</li><li><b>מותר לא לענות.</b> אם המרואיין לא רוצה לדבר על משהו, ממשיכים הלאה.</li><li><b>אין סיפור "קטן".</b> גם סיפור על מתכון של סבתא יכול להיות סרט מרגש.</li></ul></div></section><section><div class="task"><div class="tag">משימה בכיתה</div><h3 class="display">בוחרים מרואיין וכותבים שאלות</h3><ol><li>בחרו את המרואיין: מי הוא, מה הקשר שלו אליכם, ואיזה סוג סיפור יש לו (עלייה, מקום או תקופה).</li><li>כתבו שמונה שאלות פתוחות. לפחות אחת על האירוע שהכול השתנה בו, ולפחות אחת על החלטה.</li><li>סמנו את השאלה שאתם הכי סקרנים לשמוע עליה את התשובה.</li></ol><p style="margin-top:14px">בקבוצות: התחקירן מוביל את הכתיבה, וכל הקבוצה מציעה שאלות. המראיין אחראי לדבר עם בן המשפחה עד השיעור הבא.</p><div class="time">⏱ 15 דקות</div></div></section><section class="bridge"><h2 class="display">בשבוע הבא: איך גורמים לטלפון להיראות כמו מצלמת קולנוע?</h2><p>יש לכם מרואיין ושאלות. עכשיו צריך לדעת לצלם אותו.</p></section><details class="teacher"><summary>למדריך: מבנה השיעור</summary><table><tr><td style="--c:var(--gold)">5 דק׳</td><td>פתיחה: קוקו והתמונה התלושה</td></tr><tr><td style="--c:var(--gold)">10 דק׳</td><td>שלושת סוגי הסיפורים עם הדוגמאות</td></tr><tr><td style="--c:var(--gold)">7 דק׳</td><td>שאלה סגורה מול פתוחה, ותרגול קצר בעל פה</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>דמות, אירוע והחלטה בתוך ראיון, ובנק השאלות</td></tr><tr><td style="--c:var(--gold)">3 דק׳</td><td>רגע של רגישות</td></tr><tr><td style="--c:var(--gold)">15 דק׳</td><td>משימה: בחירת מרואיין ושמונה שאלות</td></tr></table><p>אם יש תלמיד שאין לו בן משפחה מבוגר זמין, אפשר לראיין שכן מבוגר, מורה ותיק בבית הספר, או בן משפחה בשיחת וידאו.</p></details>
+<div class="nav"><a href="roots-1.html">→ שיעור 1: מה זה תיעודי</a><a href="roots-3.html">שיעור 3: צילום בטלפון ←</a></div>
+</body>
+</html>
