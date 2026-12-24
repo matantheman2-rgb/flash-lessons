@@ -3,146 +3,351 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>פרויקט שורשים · שיעור 1: מה זה תיעודי | תוכנית פלאש</title>
+<title>פרויקט שורשים · שיעור 1: מה זה דוקומנטרי | תוכנית פלאש</title>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&family=Heebo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<style>:root{--ink:#0d0d1a;--paper:#f2ede1;--gold:#e8b64a;--s1:#7fc8b8;--s2:#8fb4ff;--s3:#c79bff;--s4:#e0635a;--s5:#e8b64a;--muted:rgba(242,237,225,.62)}
+<style>
+:root{--ink:#0b0b16;--paper:#f2ede1;--gold:#e8b64a;--s1:#7fc8b8;--s2:#8fb4ff;--s3:#c79bff;--s4:#e0635a;--muted:rgba(242,237,225,.6)}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Heebo',sans-serif;background:var(--ink);color:var(--paper);direction:rtl;line-height:1.65}
-.display{font-family:'Rubik',sans-serif;font-weight:900}
-a{color:inherit}
-section{padding:80px 6vw}
-.wrap{max-width:960px;margin:0 auto}
-.hero{min-height:94vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 25%,rgba(127,200,184,.12),transparent 40%),radial-gradient(circle at 80% 30%,rgba(224,99,90,.12),transparent 40%),radial-gradient(circle at 50% 85%,rgba(232,182,74,.12),transparent 45%);pointer-events:none}
-.kicker{color:var(--gold);font-size:1.05em;margin-bottom:18px;position:relative}
-.hero h1{font-size:clamp(2.1em,5.6vw,4em);line-height:1.15;max-width:18ch;position:relative}
-.names{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:30px;position:relative}
-.names span{border:1px solid rgba(242,237,225,.25);border-radius:30px;padding:6px 18px;font-weight:600}
-.heroes{display:flex;gap:22px;flex-wrap:wrap;justify-content:center;margin-top:34px;position:relative}
-.hcard{width:min(28vw,300px);min-width:200px;margin:0}
-.hcard img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:16px;border:2px solid rgba(242,237,225,.2);box-shadow:0 12px 40px rgba(0,0,0,.5);display:block;background:#1a1a2a}
-.hcard figcaption{margin-top:10px;font-family:'Rubik';font-weight:700;font-size:1.25em}
-.scroll{margin-top:50px;color:var(--muted);animation:b 2s infinite;position:relative}
-@keyframes b{50%{transform:translateY(10px)}}
-.answer{text-align:center;min-height:70vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
-.answer .lbl{color:var(--muted);margin-bottom:18px}
-.answer h2{font-size:clamp(1.9em,4.6vw,3.2em);line-height:1.2}
-.answer h2 span{color:var(--gold)}
-.answer p{color:var(--muted);max-width:52ch;margin-top:22px;font-size:1.08em}
-.card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:34px 34px}
-.card h3{font-size:1.7em;margin-bottom:12px}
-.card p{font-size:1.06em;color:rgba(242,237,225,.85)}
-.card p+p{margin-top:10px}
-.big-quote{font-size:1.25em;border-right:4px solid var(--gold);padding-right:16px;margin-top:16px;color:var(--paper)!important}
-.wn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
-.wn div{border-radius:14px;padding:22px}
-.wn .w{background:rgba(143,180,255,.1);border:1px solid rgba(143,180,255,.35)}
-.wn .n{background:rgba(232,182,74,.1);border:1px solid rgba(232,182,74,.4)}
-.wn b{display:block;font-family:'Rubik';font-size:1.25em;margin-bottom:6px}
-.wn .w b{color:var(--s2)}.wn .n b{color:var(--gold)}
-.arc{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap;font-weight:700}
-.arc span{padding:8px 16px;border-radius:10px;background:rgba(255,255,255,.07)}
-.map{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}
-.map div{flex:1;min-width:150px;text-align:center;border-radius:12px;padding:14px 8px;border-top:4px solid var(--c);background:rgba(255,255,255,.05)}
-.map b{display:block;font-family:'Rubik';color:var(--c);font-size:1.6em}
-.map small{color:var(--muted)}
-.stage{max-width:960px;margin:0 auto 26px;border-right:5px solid var(--c);background:rgba(255,255,255,.035);border-radius:4px 18px 18px 4px;padding:38px 36px}
-.stage .tag{font-family:'Rubik';font-weight:900;color:var(--c);font-size:.95em}
-.stage h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:4px 0 6px}
-.stage .q{color:var(--muted);font-size:1.05em;margin-bottom:18px}
-.po{font-size:1.08em}
-.po b{color:var(--c)}
-.vid{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:linear-gradient(135deg,#c0392b,#8e44ad);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:10px}
-.vid:hover{filter:brightness(1.1)}
-.alt{display:block;margin-top:8px;color:var(--muted);font-size:.85em}
-.act{font-size:.85em;color:var(--muted);margin-top:14px}
-.intro{text-align:center;padding:90px 6vw 30px}
-.intro h2{font-size:clamp(1.7em,3.6vw,2.5em)}
-.intro p{color:var(--muted);max-width:52ch;margin:10px auto 0}
-table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:20px;font-size:1em}
-th{font-family:'Rubik';text-align:right;padding:10px 14px;color:var(--gold);font-size:1.1em}
-td{background:rgba(255,255,255,.05);padding:14px;vertical-align:top}
-td:first-child{border-radius:0 10px 10px 0;font-weight:700;color:var(--c);white-space:nowrap}
-td:last-child{border-radius:10px 0 0 10px}
-.vids{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.vids .vid{margin-top:0;font-size:.95em;padding:10px 16px}
-.bridge{text-align:center;padding:110px 6vw 130px}
-.bridge h2{font-size:clamp(1.7em,3.8vw,2.6em);max-width:24ch;margin:0 auto}
-.bridge p{color:var(--muted);max-width:50ch;margin:16px auto 0;font-size:1.08em}
-@media(max-width:700px){.wn{grid-template-columns:1fr}.stage,.card{padding:26px 20px}table{font-size:.9em}}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Heebo',sans-serif;background:var(--ink);color:var(--paper);direction:rtl}
+.d{font-family:'Rubik',sans-serif;font-weight:900}
+a{color:inherit;text-decoration:none}
 
-.proj{display:inline-block;border:1px solid rgba(232,182,74,.5);color:var(--gold);border-radius:30px;padding:5px 16px;font-size:.92em;margin-bottom:18px;position:relative}
-.hero .sub{color:var(--muted);max-width:46ch;margin:20px auto 0;font-size:1.12em;position:relative}
-.dots{display:flex;gap:7px;justify-content:center;margin-top:28px;position:relative}
-.dots i{width:30px;height:6px;border-radius:3px;background:rgba(242,237,225,.18)}
-.dots i.on{background:var(--gold)}
-.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
-.ex{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-top:4px solid var(--c,var(--gold));border-radius:14px;padding:22px}
-.ex b{display:block;font-family:'Rubik';font-size:1.25em;color:var(--c,var(--gold));margin-bottom:6px}
-.ex p{font-size:1em;color:rgba(242,237,225,.85)}
-.ex .vid{font-size:.9em;padding:9px 15px;margin-top:14px}
-.ask{margin-top:16px;padding:14px 18px;border-radius:12px;background:rgba(232,182,74,.1);border:1px dashed rgba(232,182,74,.5);font-weight:600}
-.ask:before{content:"שאלה לכיתה: ";color:var(--gold)}
-.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
-.bad,.good{border-radius:14px;padding:22px}
-.bad{background:rgba(224,99,90,.09);border:1px solid rgba(224,99,90,.4)}
-.good{background:rgba(127,200,184,.09);border:1px solid rgba(127,200,184,.4)}
-.bad b,.good b{display:block;font-family:'Rubik';font-size:1.2em;margin-bottom:8px}
-.bad b{color:var(--s4)}.good b{color:var(--s1)}
-.bad li,.good li{margin-right:18px;margin-top:4px}
-.task{max-width:960px;margin:0 auto;border-radius:20px;padding:40px 38px;background:linear-gradient(135deg,rgba(232,182,74,.16),rgba(224,99,90,.12));border:1px solid rgba(232,182,74,.45)}
-.task .tag{font-family:'Rubik';font-weight:900;color:var(--gold);letter-spacing:.5px}
-.task h3{font-size:clamp(1.6em,3.2vw,2.2em);margin:6px 0 12px}
-.task ol,.task ul{margin-right:22px;font-size:1.08em}
-.task li{margin-top:8px}
-.task .time{display:inline-block;margin-top:16px;background:rgba(0,0,0,.25);padding:6px 14px;border-radius:8px;font-weight:700}
-.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
-.roles div{text-align:center;border-radius:14px;padding:18px 10px;background:rgba(255,255,255,.05);border-top:4px solid var(--c)}
-.roles b{display:block;font-family:'Rubik';font-size:1.3em;color:var(--c)}
-.roles span{font-size:.92em;color:var(--muted)}
-.list{list-style:none;margin-top:16px}
-.list li{padding:12px 16px;margin-top:8px;border-radius:10px;background:rgba(255,255,255,.05);border-right:4px solid var(--c,var(--gold))}
-.list li b{color:var(--c,var(--gold))}
-.qbank{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:20px}
-.qbank div{background:rgba(255,255,255,.05);border-radius:14px;padding:20px;border-top:4px solid var(--c)}
-.qbank b{font-family:'Rubik';color:var(--c);font-size:1.15em}
-.qbank ul{margin:8px 18px 0 0}
-.qbank li{margin-top:6px}
-.check{list-style:none;margin-top:16px;columns:2;column-gap:28px}
-.check li{padding:8px 0 8px 0;break-inside:avoid}
-.check li:before{content:"☐ ";color:var(--gold);font-size:1.2em}
-details.teacher{max-width:960px;margin:0 auto 70px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px 26px}
-details.teacher summary{cursor:pointer;font-family:'Rubik';font-weight:700;color:var(--gold);font-size:1.1em}
-details.teacher table{margin-top:12px}
-details.teacher p{color:var(--muted);margin-top:10px}
-.nav{display:flex;justify-content:space-between;max-width:960px;margin:0 auto 60px;gap:12px}
-.nav a{text-decoration:none;padding:12px 20px;border-radius:10px;background:rgba(255,255,255,.07);font-weight:700}
-.nav a:hover{background:rgba(255,255,255,.14)}
-.fact{font-family:'Rubik';font-weight:900;font-size:clamp(2.2em,6vw,4em);color:var(--gold);line-height:1}
-@media(max-width:700px){.twocol{grid-template-columns:1fr}.roles{grid-template-columns:1fr 1fr}.check{columns:1}.task{padding:28px 20px}}
-@media print{body{background:#fff;color:#000}.vid,.nav,details.teacher,.scroll{display:none}section{padding:20px}}
+/* grain + letterbox */
+body:before{content:"";position:fixed;inset:-50%;z-index:50;pointer-events:none;opacity:.06;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.bar{position:fixed;left:0;right:0;height:4.5vh;background:#000;z-index:40}
+.bar.t{top:0}.bar.b{bottom:0}
 
-.summary{max-width:960px;margin:0 auto 60px;background:#f7f2e6;color:#1a1a26;border-radius:18px;padding:40px 44px;box-shadow:0 16px 50px rgba(0,0,0,.45)}
-.summary .tag{font-family:'Rubik';font-weight:900;color:#b5651d;letter-spacing:.5px}
-.summary h2{font-family:'Rubik';font-weight:900;font-size:clamp(1.7em,3.4vw,2.4em);margin:6px 0 4px;color:#1a1a26}
-.summary .hint{color:#6b6577;margin-bottom:18px}
-.summary ol{margin-right:26px;font-size:1.2em;line-height:1.7}
-.summary li{padding:6px 0;border-bottom:1px dashed #d9cfb8}
-.summary li:last-child{border-bottom:none}
-.summary button{margin-top:22px;font-family:'Rubik';font-weight:700;font-size:1em;border:none;border-radius:10px;padding:12px 22px;background:#1a1a26;color:#f7f2e6;cursor:pointer}
-@media(max-width:700px){.summary{padding:28px 22px}.summary ol{font-size:1.08em}}
-@media print{.summary{box-shadow:none}.summary button{display:none}}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:4.5vh 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vh 7vw;
+ opacity:0;visibility:hidden;transform:scale(1.03);transition:opacity .55s ease,transform .7s ease,visibility .55s;overflow-y:auto}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide>*{max-width:1100px}
+
+.kick{font-family:'Rubik';font-weight:700;color:var(--gold);letter-spacing:.5px;font-size:clamp(.9em,1.6vw,1.15em);margin-bottom:2.2vh}
+.kick .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--s4);margin-inline-start:8px;vertical-align:middle;animation:rec 1.4s infinite}
+@keyframes rec{50%{opacity:.2}}
+h1{font-size:clamp(2.2em,6vw,5em);line-height:1.08}
+h2{font-size:clamp(1.9em,4.8vw,3.9em);line-height:1.12}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--muted);font-size:clamp(1.05em,2vw,1.45em);margin-top:2.4vh;max-width:30em;line-height:1.6}
+.big{font-size:clamp(1.15em,2.2vw,1.6em);line-height:1.6;max-width:34em}
+
+/* question slide */
+.qlbl{display:inline-flex;align-items:center;gap:10px;font-family:'Rubik';font-weight:700;color:var(--ink);background:var(--gold);border-radius:40px;padding:6px 18px;font-size:clamp(.9em,1.5vw,1.1em);margin-bottom:3vh}
+.q h2{max-width:18ch}
+
+/* fragments */
+.frag{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
+.frag.shown{opacity:1;transform:none}
+
+/* video button */
+.play{display:inline-flex;align-items:center;gap:16px;margin-top:4vh;padding:16px 30px 16px 22px;border-radius:60px;background:linear-gradient(135deg,var(--s4),#b3392f);
+ font-family:'Rubik';font-weight:700;font-size:clamp(1.05em,2vw,1.4em);box-shadow:0 14px 40px rgba(224,99,90,.35);transition:transform .2s}
+.play:hover{transform:scale(1.04)}
+.play i{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-size:1.1em}
+.vnote{color:var(--muted);font-size:.95em;margin-top:1.6vh}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4vw;width:100%;margin-top:3vh}
+.split>div{border-radius:22px;padding:4vh 2.4vw;text-align:center}
+.split .a{background:linear-gradient(160deg,rgba(199,155,255,.16),rgba(199,155,255,.04));border:1px solid rgba(199,155,255,.35)}
+.split .b{background:linear-gradient(160deg,rgba(127,200,184,.18),rgba(127,200,184,.04));border:1px solid rgba(127,200,184,.4)}
+.split h3{font-family:'Rubik';font-weight:900;font-size:clamp(1.5em,3.4vw,2.6em);margin-bottom:1vh}
+.split p{color:var(--muted);font-size:clamp(1em,1.7vw,1.25em)}
+.split .vs{font-size:clamp(3em,7vw,5.5em);line-height:1;margin-bottom:1vh}
+
+/* chips */
+.chips{display:flex;gap:2vw;justify-content:center;flex-wrap:wrap;margin-top:4vh}
+.chip{border:2px solid rgba(242,237,225,.25);border-radius:20px;padding:2.4vh 2.6vw;min-width:200px}
+.chip b{display:block;font-family:'Rubik';font-weight:900;font-size:clamp(1.4em,3vw,2.3em)}
+.chip span{color:var(--muted)}
+
+/* 80 */
+.eighty{font-family:'Rubik';font-weight:900;font-size:clamp(6em,18vw,13em);line-height:.9;background:linear-gradient(180deg,var(--gold),#a8752a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dry{display:flex;gap:1.6vw;justify-content:center;flex-wrap:wrap;margin-top:3vh}
+.dry div{background:rgba(242,237,225,.05);border:1px dashed rgba(242,237,225,.25);border-radius:14px;padding:1.6vh 1.6vw;max-width:420px;color:var(--muted);font-size:clamp(.95em,1.6vw,1.15em)}
+
+/* quote */
+.quote{position:relative;font-family:'Rubik';font-weight:900;font-size:clamp(2em,5.4vw,4.4em);line-height:1.15}
+.quote:before{content:"”";position:absolute;top:-.55em;right:-.3em;font-size:2.6em;color:var(--gold);opacity:.25}
+.who{margin-top:2.6vh;color:var(--gold);font-family:'Rubik';font-weight:700;font-size:clamp(1em,1.8vw,1.3em)}
+
+/* poster example */
+.poster{width:100%;display:grid;grid-template-columns:1.05fr 1fr;gap:3vw;align-items:center;text-align:right}
+.art{aspect-ratio:3/4;height:62vh;max-width:100%;justify-self:center;border-radius:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:3vh 2vw;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.art .num{position:absolute;top:1vh;left:1.4vw;font-family:'Rubik';font-weight:900;font-size:clamp(5em,13vw,10em);line-height:1;opacity:.22}
+.art h3{font-family:'Rubik';font-weight:900;font-size:clamp(1.8em,3.6vw,3em);line-height:1.05}
+.art small{opacity:.8;font-weight:600;margin-top:.6vh;display:block}
+.art.bulls{background:radial-gradient(circle at 70% 20%,rgba(255,255,255,.08),transparent 40%),linear-gradient(160deg,#c8102e 0%,#5e0614 55%,#140207 100%)}
+.art.bulls:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 14px);mix-blend-mode:multiply}
+.art.ocean{background:radial-gradient(ellipse at 50% -10%,rgba(190,255,240,.45),transparent 50%),linear-gradient(180deg,#1f8a8a 0%,#0c3d52 55%,#04121c 100%)}
+.art.ocean:after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 30% 0,rgba(255,255,255,.06) 0 3px,transparent 3px 40px)}
+.art>*{position:relative;z-index:1}
+.ptxt .tag{display:inline-block;font-family:'Rubik';font-weight:700;border-radius:30px;padding:4px 14px;font-size:.95em;margin-bottom:1.6vh}
+.ptxt h3{font-family:'Rubik';font-weight:900;font-size:clamp(1.6em,3.2vw,2.5em);margin-bottom:1.4vh}
+.ptxt p{font-size:clamp(1em,1.75vw,1.25em);line-height:1.6;color:rgba(242,237,225,.85);margin-bottom:1.2vh}
+.ptxt .key{border-right:4px solid var(--gold);padding-right:12px;color:var(--paper)}
+
+/* toolbox */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6vw;margin-top:4vh;width:100%}
+.tool{border-radius:20px;padding:3.4vh 1.4vw;background:rgba(242,237,225,.04);border-top:5px solid var(--c)}
+.tool .ic{font-size:clamp(2em,4vw,3em);margin-bottom:1vh}
+.tool b{display:block;font-family:'Rubik';font-weight:900;font-size:clamp(1.2em,2.2vw,1.7em);color:var(--c);margin-bottom:.6vh}
+.tool span{color:var(--muted);font-size:clamp(.9em,1.4vw,1.05em);line-height:1.5;display:block}
+
+/* summary */
+.sum{background:#f7f2e6;color:#1a1a26;border-radius:22px;padding:4vh 3.4vw;text-align:right;width:100%;max-width:980px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sum .tg{font-family:'Rubik';font-weight:900;color:#b5651d}
+.sum h2{font-size:clamp(1.6em,3.4vw,2.6em);margin:.6vh 0 .4vh}
+.sum .hint{color:#6b6577;margin-bottom:1.6vh}
+.sum ol{margin-right:1.4em;font-size:clamp(1em,1.65vw,1.22em);line-height:1.6}
+.sum li{padding:.6vh 0;border-bottom:1px dashed #d9cfb8}
+.sum li:last-child{border:none}
+.sum button{margin-top:2vh;font-family:'Rubik';font-weight:700;font-size:1em;border:none;border-radius:10px;padding:10px 20px;background:#1a1a26;color:#f7f2e6;cursor:pointer}
+
+/* chrome */
+.prog{position:fixed;bottom:4.5vh;right:0;height:3px;background:var(--gold);z-index:45;transition:width .5s}
+.ui{position:fixed;bottom:.6vh;left:0;right:0;z-index:46;display:flex;justify-content:space-between;align-items:center;padding:0 2vw;font-size:.9em;color:rgba(242,237,225,.55)}
+.ui button,.ui a{background:none;border:1px solid rgba(242,237,225,.22);color:var(--paper);border-radius:20px;padding:3px 13px;font-family:'Heebo';font-size:.95em;cursor:pointer;margin-inline-start:6px}
+.ui button:hover,.ui a:hover{border-color:var(--gold);color:var(--gold)}
+.teacher{position:fixed;inset:0;z-index:60;background:rgba(5,5,12,.94);display:none;align-items:center;justify-content:center;padding:6vh 6vw}
+.teacher.open{display:flex}
+.teacher .box{max-width:720px;width:100%;background:#15152a;border-radius:20px;padding:4vh 3vw;text-align:right}
+.teacher h3{font-family:'Rubik';font-weight:900;font-size:1.6em;margin-bottom:2vh;color:var(--gold)}
+.teacher table{width:100%;border-collapse:collapse;font-size:1.05em}
+.teacher td{padding:9px 6px;border-bottom:1px solid rgba(242,237,225,.1)}
+.teacher td:first-child{color:var(--gold);font-family:'Rubik';font-weight:700;white-space:nowrap;width:90px}
+.teacher p{color:var(--muted);margin-top:2vh}
+.teacher .x{float:left;background:none;border:none;color:var(--paper);font-size:1.6em;cursor:pointer}
+.hintkeys{position:fixed;top:5.5vh;left:2vw;z-index:46;color:rgba(242,237,225,.4);font-size:.85em;transition:opacity 1s}
+@media(max-width:760px){.split,.poster,.tools{grid-template-columns:1fr}.art{aspect-ratio:16/10;height:auto;width:100%}.tools{grid-template-columns:1fr 1fr}.chip{min-width:0}}
 </style>
 </head>
 <body>
-<section class="hero">
-  <div class="proj">פרויקט שורשים · שיעור 1 מתוך 8 · מה זה תיעודי</div>
-  <h1 class="display">מה יותר מרגש: סיפור שהמציאו, או סיפור שקרה באמת?</h1>
+<div class="bar t"></div><div class="bar b"></div>
+<div class="hintkeys" id="hk">החצים או לחיצה כדי להתקדם · F למסך מלא</div>
+
+<div class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide" data-n="פתיחה">
+  <div class="kick">פרויקט שורשים · שיעור 1 · מה זה דוקומנטרי<span class="dot"></span></div>
+  <h1 class="d">מה יותר מרגש: סיפור שהמציאו,<br>או סיפור <em>שקרה באמת?</em></h1>
   <p class="sub">היום נגלה שהסיפורים הכי טובים לא תמיד נמצאים בהוליווד. לפעמים הם קורים ממש לידנו.</p>
-  <div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
-  <p class="scroll">⬇ גללו למטה</p>
 </section>
-<section class="answer"><div class="lbl">נתחיל בניסוי:</div><h2 class="display">ארבע דקות. <span>בלי מילה אחת.</span></h2><p>הפתיחה של "למעלה" מספרת חיים שלמים של זוג: היכרות, חתונה, חלומות, אכזבה ופרידה. אנשים בוכים בה בכל העולם, למרות שקרל ואלי אף פעם לא היו קיימים.</p></section><section><div class="wrap card"><h3 class="display">למה זה עובד?</h3><p>כי זה <b>מרגיש אמיתי</b>. יש שם חלום, יש קושי, יש החלטה, ויש זמן שעובר. בדיוק כמו בחיים של אנשים שאנחנו מכירים.</p><p>עכשיו תחשבו: אם סיפור מומצא מצליח לרגש ככה, מה קורה כשהסיפור <b>באמת קרה</b>?</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=Up+married+life+opening+montage">▶ הפתיחה של "למעלה"</a><div class="ask">מה מהפתיחה הזאת יכול היה לקרות באמת, במציאות?</div><div class="ask">ומה עובד טוב יותר בסיפור: משהו שהמציאו, או משהו שקרה באמת? למה?</div><div class="ask">ואיך קוראים לסרט שמספר סיפור שקרה באמת?</div><p style="margin-top:14px">התשובה: סרט <b>תיעודי</b>, או בשם אחר, <b>דוקומנטרי</b>.</p><div class="ask">בדוקומנטרי יש תסריט? יש עורך? יש במאי?</div><p>עכשיו נראה משהו שכולם מכירים: אודישן מ"כוכב נולד".</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=%D7%9B%D7%95%D7%9B%D7%91+%D7%A0%D7%95%D7%9C%D7%93+%D7%90%D7%95%D7%93%D7%99%D7%A9%D7%9F+%D7%9E%D7%A6%D7%97%D7%99%D7%A7">▶ האודישן הכי מצחיק בכוכב נולד</a><div class="ask">זה אמיתי? אז מה זה בעצם דוקומנטרי?</div><p style="margin-top:10px">בתוכניות כאלה בוחרים מראש את המתמודדים, ועורכים את הקטע כדי שיהיה מצחיק. גם בדוקומנטרי יש מישהו שבוחר איך לספר את הסיפור.</p></div></section><section class="answer"><div class="lbl">אז מה זה סרט תיעודי?</div><p><b>תיעודי</b> ו<b>דוקומנטרי</b> הם אותו דבר. ויש בערך 80 הגדרות שונות למה זה סרט דוקומנטרי. למשל:</p><ul style="margin:8px 26px 14px 0;line-height:1.8"><li>"סרט שאינו עלילתי, שמציג אנשים ואירועים אמיתיים."</li><li>"סרט שמתעד את המציאות כדי למסור מידע."</li></ul><p>ההגדרה שאנחנו נעבוד איתה היא של הבמאי ג׳ון גריירסון:</p><h2 class="display">סרט דוקומנטרי הוא <span>טיפול אומנותי במציאות</span></h2><p>כלומר, מצלמים דברים שקרו באמת, אבל היוצר בוחר מה להראות, באיזה סדר, ואיך לספר את זה.</p><p style="margin-top:12px">ועוד דרך להבין את ההבדל: <b>סרט עלילתי מדבר על עולם</b>, עולם שהמציאו. <b>סרט דוקומנטרי מדבר על העולם</b>, העולם שלנו.</p></section><div class="intro"><h2 class="display">שני סוגים של סרט תיעודי</h2><p>כל אחד מהם מראה דרך אחרת לספר סיפור אמיתי</p></div><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s1)"><div class="tag">דוגמה 1 · הראיון והארכיון</div><h3 class="display">הריקוד האחרון</h3><p class="q">איך מספרים סיפור שקרה לפני 30 שנה?</p><div class="po"><p>סדרה על מייקל ג׳ורדן ושיקגו בולס. היוצרים לא יכלו לחזור בזמן, אז הם עשו שני דברים: <b>ראיינו</b> את מי שהיה שם, ושילבו <b>צילומים ישנים</b> מהתקופה. ג׳ורדן מספר היום, ואנחנו רואים את מה שהוא מתאר כפי שקרה אז.</p><p style="margin-top:10px"><b>הכלי:</b> ראיון של היום יחד עם תמונות וסרטונים מפעם. ככה אפשר לספר סיפור שקרה לפני הרבה שנים.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=The+Last+Dance+trailer+Netflix">▶ הטריילר</a></div></div></section><section style="padding-top:0;padding-bottom:26px"><div class="stage" style="--c:var(--s2)"><div class="tag">דוגמה 2 · מצלמים עכשיו</div><h3 class="display">המורה שלי, התמנון</h3><p class="q">האם סרט על בן אדם ותמנון יכול לגרום לכם לבכות?</p><div class="po"><p>במאי אחד מתחיל לצלול כל יום באותו מקום, ומתיידד עם תמנונית. במשך שנה הוא מצלם את הקשר ביניהם. הסרט זכה באוסקר, כי מתחת לסיפור על התמנון יש סיפור על אדם שמחפש את הדרך חזרה אל עצמו.</p><p style="margin-top:10px"><b>סוג אחר של דוקומנטרי:</b> ב"הריקוד האחרון" מספרים על משהו שקרה מזמן, עם ארכיון. כאן אין ארכיון בכלל. מצלמים את הסיפור <b>בזמן שהוא קורה</b>.</p><p style="margin-top:10px"><b>הכלי:</b> גם בסרט תיעודי יש <b>דמות שמשתנה</b>. מה שלמדנו על דמות בלתי נשכחת עובד גם כאן.</p><a class="vid" target="_blank" href="https://www.youtube.com/results?search_query=My+Octopus+Teacher+trailer">▶ הטריילר</a></div></div></section><section><div class="wrap card"><h3 class="display">ארגז הכלים של סרט תיעודי</h3><ul class="list"><li style="--c:var(--s1)"><b>ראיון.</b> מישהו שהיה שם מספר במילים שלו.</li><li style="--c:var(--s2)"><b>ארכיון.</b> תמונות ישנות, מכתבים, מסמכים, סרטונים משפחתיים.</li><li style="--c:var(--s3)"><b>צילומי אווירה.</b> המקום, החפצים, הידיים, הבית. מה שרואים בזמן שמישהו מדבר.</li><li style="--c:var(--s4)"><b>מבנה.</b> התחלה, אמצע וסוף. בלי זה, אין סרט, יש רק הקלטה.</li></ul></div></section><section id="summary"><div class="summary"><div class="tag">סיכום · שיעור 1</div><h2>מה למדנו היום: מה זה תיעודי</h2><p class="hint">העתיקו למחברת.</p><ol><li>תיעודי ודוקומנטרי הם אותו דבר. יש בערך 80 הגדרות לסרט דוקומנטרי.</li><li>ההגדרה שלנו: סרט דוקומנטרי הוא טיפול אומנותי במציאות.</li><li>סרט עלילתי מדבר על עולם שהמציאו. סרט דוקומנטרי מדבר על העולם שלנו.</li><li>ארבעת הכלים של סרט תיעודי: ראיון, ארכיון (תמונות ומסמכים ישנים), צילומי אווירה, ומבנה.</li><li>שני סוגים של דוקומנטרי: "הריקוד האחרון" מספר על העבר עם ראיון וארכיון. "המורה שלי, התמנון" מצלם את הסיפור בזמן שהוא קורה.</li><li>בהמשך השנה: פרויקט שורשים. כל אחד יעשה סרט דוקומנטרי קצר על מישהו מעניין מהמשפחה שלו.</li></ol><button onclick="(function(b){var t=document.querySelector('.summary ol').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){b.textContent='הועתק ✓'});})(this)">העתקת הסיכום</button></div></section><section class="answer"><div class="lbl">לקראת סוף השנה</div><h2 class="display">גם אתם תעשו <span>סרט דוקומנטרי</span></h2><p>בהמשך השנה נעבוד על <b>פרויקט שורשים</b>. כל אחד יבחר מישהו מהמשפחה שלו, שיש לו סיפור מעניין, יצלם אותו, ויהפוך את הסיפור לסרט דוקומנטרי קצר. בסוף נקרין את כל הסרטים.</p><div class="ask">על מי מהמשפחה שלכם הייתם עושים סרט?</div></section><details class="teacher"><summary>למדריך: מבנה השיעור</summary><table><tr><td style="--c:var(--gold)">10 דק׳</td><td>פתיחה: "למעלה", ושלוש השאלות לכיתה</td></tr><tr><td style="--c:var(--gold)">10 דק׳</td><td>דוקומנטרי: השאלה על תסריט, עורך ובמאי, האודישן, וההגדרות</td></tr><tr><td style="--c:var(--gold)">10 דק׳</td><td>שני סוגים של דוקומנטרי: "הריקוד האחרון" ו"המורה שלי, התמנון"</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>ארגז הכלים</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>סיכום והעתקה למחברת</td></tr><tr><td style="--c:var(--gold)">5 דק׳</td><td>לסיום: פרויקט שורשים לקראת סוף השנה</td></tr></table><p>את הסרטונים כדאי לבחור ביוטיוב לפני השיעור, כדי לא לחפש מול הכיתה.</p></details>
-<div class="nav"><a href="program.html">→ למדריך התוכנית</a><a href="roots-2.html">שיעור 2: בחירת המרואיין ←</a></div>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="kick">נתחיל בניסוי</div>
+  <h1 class="d">ארבע דקות.<br><em>בלי מילה אחת.</em></h1>
+  <p class="sub">הפתיחה של "למעלה" מספרת חיים שלמים של זוג: היכרות, חתונה, חלומות, אכזבה ופרידה.</p>
+  <a class="play" target="_blank" href="https://www.youtube.com/results?search_query=Up+married+life+opening+montage"><i>▶</i>הפתיחה של "למעלה"</a>
+</section>
+
+<!-- 3 -->
+<section class="slide q">
+  <div class="qlbl">שאלה לכיתה · 1 מתוך 3</div>
+  <h2 class="d">מה מהפתיחה הזאת יכול היה לקרות <em>באמת, במציאות?</em></h2>
+</section>
+
+<!-- 4 -->
+<section class="slide q">
+  <div class="qlbl">שאלה לכיתה · 2 מתוך 3</div>
+  <h2 class="d">מה עובד טוב יותר בסיפור?</h2>
+  <div class="split">
+    <div class="a"><div class="vs">🎭</div><h3>משהו שהמציאו</h3><p>דמויות ועולם שנולדו בראש של מישהו</p></div>
+    <div class="b"><div class="vs">🌍</div><h3>משהו שקרה באמת</h3><p>אנשים אמיתיים, דברים שקרו באמת</p></div>
+  </div>
+  <p class="sub frag">ולמה?</p>
+</section>
+
+<!-- 5 -->
+<section class="slide q">
+  <div class="qlbl">שאלה לכיתה · 3 מתוך 3</div>
+  <h2 class="d">איך קוראים לסרט שמספר סיפור <em>שקרה באמת?</em></h2>
+  <div class="frag" style="margin-top:5vh"><div class="d" style="font-size:clamp(2.2em,6vw,4.6em);line-height:1.1">סרט <em>תיעודי</em></div><p class="sub" style="margin-top:1vh">או בשם אחר: <b style="color:var(--paper)">דוקומנטרי</b></p></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="kick">ועכשיו שאלה מבלבלת</div>
+  <h2 class="d">בסרט דוקומנטרי, יש...</h2>
+  <div class="chips">
+    <div class="chip frag"><b>תסריט?</b><span>מישהו כותב מה יקרה</span></div>
+    <div class="chip frag"><b>עורך?</b><span>מישהו בוחר מה נכנס</span></div>
+    <div class="chip frag"><b>במאי?</b><span>מישהו מחליט איך לצלם</span></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="kick">משהו שכולם מכירים</div>
+  <h2 class="d">אודישן מ<em>"כוכב נולד"</em></h2>
+  <a class="play" target="_blank" href="https://www.youtube.com/results?search_query=%D7%9B%D7%95%D7%9B%D7%91+%D7%A0%D7%95%D7%9C%D7%93+%D7%90%D7%95%D7%93%D7%99%D7%A9%D7%9F+%D7%9E%D7%A6%D7%97%D7%99%D7%A7"><i>▶</i>האודישן הכי מצחיק בכוכב נולד</a>
+  <div class="frag" style="margin-top:5vh"><div class="qlbl">שאלה לכיתה</div><h2 class="d" style="font-size:clamp(1.6em,3.6vw,2.8em)">זה אמיתי? אז מה זה בעצם דוקומנטרי?</h2></div>
+  <p class="sub frag">בתוכניות כאלה בוחרים מראש את המתמודדים, ועורכים את הקטע כדי שיהיה מצחיק. גם בדוקומנטרי יש מישהו שבוחר איך לספר את הסיפור.</p>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kick">אז מה זה סרט דוקומנטרי?</div>
+  <div class="eighty">80</div>
+  <h2 class="d" style="font-size:clamp(1.5em,3.4vw,2.6em)">בערך כמה הגדרות שונות יש לזה</h2>
+  <div class="dry">
+    <div class="frag">"סרט שאינו עלילתי, שמציג אנשים ואירועים אמיתיים."</div>
+    <div class="frag">"סרט שמתעד את המציאות כדי למסור מידע."</div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="kick">ההגדרה שאנחנו נעבוד איתה</div>
+  <div class="quote">סרט דוקומנטרי הוא<br><em style="color:var(--gold);font-style:normal">טיפול אומנותי במציאות</em></div>
+  <div class="who">ג׳ון גריירסון, במאי</div>
+  <p class="sub frag">מצלמים דברים שקרו באמת, אבל היוצר בוחר מה להראות, באיזה סדר, ואיך לספר את זה.</p>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="kick">עוד דרך להבין את ההבדל</div>
+  <div class="split" style="margin-top:1vh">
+    <div class="a"><div class="vs">🪐</div><h3>סרט עלילתי</h3><p style="font-size:clamp(1.2em,2.4vw,1.8em);color:var(--paper)">מדבר על <b>עולם</b></p><p>עולם שהמציאו</p></div>
+    <div class="b frag"><div class="vs">🌍</div><h3>סרט דוקומנטרי</h3><p style="font-size:clamp(1.2em,2.4vw,1.8em);color:var(--paper)">מדבר על <b style="color:var(--s1)">העולם</b></p><p>העולם שלנו</p></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="kick">דוגמאות</div>
+  <h1 class="d">שני סוגים של<br><em>סרט תיעודי</em></h1>
+  <p class="sub">כל אחד מהם מראה דרך אחרת לספר סיפור אמיתי</p>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="poster">
+    <div class="art bulls"><span class="num">23</span><h3>הריקוד האחרון</h3><small>סדרה דוקומנטרית · נטפליקס</small></div>
+    <div class="ptxt">
+      <span class="tag" style="background:rgba(224,99,90,.2);color:#ff9d94">סוג 1 · מספרים על העבר</span>
+      <h3>איך מספרים סיפור שקרה לפני 30 שנה?</h3>
+      <p>סדרה על מייקל ג׳ורדן ושיקגו בולס. היוצרים לא יכלו לחזור בזמן, אז עשו שני דברים: <b>ראיינו היום</b> את מי שהיה שם, ושילבו <b>צילומים מהארכיון</b>.</p>
+      <p class="key frag">ג׳ורדן מספר היום, ואנחנו רואים את מה שהוא מתאר כמו שזה קרה אז.</p>
+      <a class="play" style="margin-top:2vh" target="_blank" href="https://www.youtube.com/results?search_query=The+Last+Dance+official+trailer+Netflix"><i>▶</i>הטריילר</a>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="poster">
+    <div class="art ocean"><span class="num">🐙</span><h3>המורה שלי, התמנון</h3><small>סרט דוקומנטרי · זוכה אוסקר</small></div>
+    <div class="ptxt">
+      <span class="tag" style="background:rgba(127,200,184,.2);color:var(--s1)">סוג 2 · מצלמים עכשיו</span>
+      <h3>סרט על בן אדם ותמנון יכול לרגש?</h3>
+      <p>במאי מתחיל לצלול כל יום באותו מקום, ומתיידד עם תמנונית. במשך שנה הוא מצלם את הקשר ביניהם.</p>
+      <p class="key frag">כאן אין ארכיון בכלל. מצלמים את הסיפור <b>בזמן שהוא קורה</b>. ומתחת לסיפור על התמנון יש סיפור על אדם שמשתנה.</p>
+      <a class="play" style="margin-top:2vh;background:linear-gradient(135deg,#1f8a8a,#0c3d52);box-shadow:0 14px 40px rgba(31,138,138,.35)" target="_blank" href="https://www.youtube.com/results?search_query=My+Octopus+Teacher+trailer"><i>▶</i>הטריילר</a>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="kick">מה יש בתוך סרט דוקומנטרי?</div>
+  <h2 class="d">ארגז הכלים</h2>
+  <div class="tools">
+    <div class="tool frag" style="--c:var(--s1)"><div class="ic">🎙️</div><b>ראיון</b><span>מישהו שהיה שם מספר במילים שלו</span></div>
+    <div class="tool frag" style="--c:var(--s2)"><div class="ic">🗂️</div><b>ארכיון</b><span>תמונות ישנות, מכתבים, מסמכים וסרטונים מפעם</span></div>
+    <div class="tool frag" style="--c:var(--s3)"><div class="ic">🎥</div><b>צילומי אווירה</b><span>המקום, החפצים, הידיים. מה שרואים בזמן שמישהו מדבר</span></div>
+    <div class="tool frag" style="--c:var(--s4)"><div class="ic">🧩</div><b>מבנה</b><span>התחלה, אמצע וסוף. בלי זה יש רק הקלטה</span></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="slide" id="summary" data-key="summary">
+  <div class="sum">
+    <div class="tg">סיכום · שיעור 1</div>
+    <h2 class="d">מה למדנו היום: מה זה דוקומנטרי</h2>
+    <p class="hint">העתיקו למחברת.</p>
+    <ol>
+      <li>תיעודי ודוקומנטרי הם אותו דבר. יש בערך 80 הגדרות לסרט דוקומנטרי.</li>
+      <li>ההגדרה שלנו: סרט דוקומנטרי הוא טיפול אומנותי במציאות.</li>
+      <li>סרט עלילתי מדבר על עולם שהמציאו. סרט דוקומנטרי מדבר על העולם שלנו.</li>
+      <li>שני סוגים של דוקומנטרי: "הריקוד האחרון" מספר על העבר עם ראיון וארכיון. "המורה שלי, התמנון" מצלם את הסיפור בזמן שהוא קורה.</li>
+      <li>ארבעת הכלים של סרט דוקומנטרי: ראיון, ארכיון, צילומי אווירה ומבנה.</li>
+    </ol>
+    <button onclick="event.stopPropagation();(function(b){var t=document.querySelector('.sum ol').innerText;navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){b.textContent='הועתק ✓'})})(this)">העתקת הסיכום</button>
+  </div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="kick">לקראת סוף השנה<span class="dot"></span></div>
+  <h1 class="d">גם אתם תעשו<br><em>סרט דוקומנטרי</em></h1>
+  <p class="sub" style="max-width:34em">בהמשך השנה נעבוד על <b style="color:var(--paper)">פרויקט שורשים</b>. כל אחד יבחר מישהו מהמשפחה שלו, שיש לו סיפור מעניין, יצלם אותו, ויהפוך את הסיפור לסרט דוקומנטרי קצר. בסוף נקרין את כל הסרטים.</p>
+  <div class="frag" style="margin-top:4vh"><div class="qlbl">שאלה לכיתה</div><h2 class="d" style="font-size:clamp(1.5em,3.4vw,2.6em)">על מי מהמשפחה שלכם הייתם עושים סרט?</h2></div>
+</section>
+
+</div>
+
+<div class="prog" id="prog"></div>
+<div class="ui">
+  <div><a href="program.html">למדריך התוכנית</a><a href="roots-2.html">לשיעור 2</a></div>
+  <div><span id="cnt"></span><button id="tbtn">למורה</button><button id="fs">מסך מלא</button></div>
+</div>
+
+<div class="teacher" id="teacher"><div class="box">
+  <button class="x" id="tx">×</button>
+  <h3>למורה: מבנה השיעור</h3>
+  <table>
+    <tr><td>10 דק׳</td><td>פתיחה: "למעלה", ושלוש השאלות לכיתה</td></tr>
+    <tr><td>10 דק׳</td><td>דוקומנטרי: תסריט, עורך ובמאי, האודישן, וההגדרות</td></tr>
+    <tr><td>10 דק׳</td><td>שני סוגים: "הריקוד האחרון" ו"המורה שלי, התמנון"</td></tr>
+    <tr><td>5 דק׳</td><td>ארגז הכלים</td></tr>
+    <tr><td>5 דק׳</td><td>סיכום והעתקה למחברת</td></tr>
+    <tr><td>5 דק׳</td><td>לסיום: פרויקט שורשים לקראת סוף השנה</td></tr>
+  </table>
+  <p>הכפתורים של הסרטונים פותחים חיפוש ביוטיוב, אז כדאי לבחור את הסרטונים לפני השיעור.<br>בשקופיות עם שאלה, לחיצה נוספת חושפת את התשובה.</p>
+</div></div>
+
+<script>
+(function(){
+var S=[].slice.call(document.querySelectorAll('.slide')),i=0,f=0;
+function frags(){return [].slice.call(S[i].querySelectorAll('.frag'));}
+function show(n,fromEnd){
+  S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));S[i].classList.add('on');
+  var fr=frags();f=fromEnd?fr.length:0;fr.forEach(function(e,k){e.classList.toggle('shown',k<f)});
+  document.getElementById('prog').style.width=((i+1)/S.length*100)+'%';
+  document.getElementById('cnt').textContent=(i+1)+' / '+S.length;
+  var key=S[i].dataset.key;history.replaceState(null,'',key?'#'+key:'#'+(i+1));
+}
+function next(){var fr=frags();if(f<fr.length){fr[f].classList.add('shown');f++;}else if(i<S.length-1)show(i+1);}
+function prev(){var fr=frags();if(f>0){f--;fr[f].classList.remove('shown');}else if(i>0)show(i-1,true);}
+document.addEventListener('keydown',function(e){
+  if(document.getElementById('teacher').classList.contains('open')){if(e.key==='Escape')tog();return;}
+  if(['ArrowLeft','ArrowDown',' ','PageDown','Enter'].indexOf(e.key)>=0){e.preventDefault();next();}
+  else if(['ArrowRight','ArrowUp','PageUp','Backspace'].indexOf(e.key)>=0){e.preventDefault();prev();}
+  else if(e.key==='f'||e.key==='F'||e.key==='כ')fs();
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
+});
+document.getElementById('deck').addEventListener('click',function(e){
+  if(e.target.closest('a,button'))return;
+  (e.clientX<innerWidth*0.33)?next():(e.clientX>innerWidth*0.67?prev():next());
+});
+var tx=0;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){d>0?next():prev();}},{passive:true});
+function fs(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();}
+function tog(){document.getElementById('teacher').classList.toggle('open');}
+document.getElementById('fs').onclick=fs;document.getElementById('tbtn').onclick=tog;document.getElementById('tx').onclick=tog;
+setTimeout(function(){document.getElementById('hk').style.opacity=0},6000);
+var h=location.hash.slice(1),start=0;
+if(h){S.forEach(function(s,k){if(s.dataset.key===h)start=k});if(/^\d+$/.test(h))start=+h-1;}
+S[0].classList.add('on');show(start);
+})();
+</script>
 </body>
 </html>
